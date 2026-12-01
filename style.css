@@ -922,6 +922,7 @@ html[data-product="swara"] .hero-panel[data-hero-panel="swara"] .hero-below,
 html[data-product="aurashimmer"] .hero-panel[data-hero-panel="aurashimmer"] .hero-below,
 html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-below,
 html[data-product="martello"] .hero-panel[data-hero-panel="martello"] .hero-below,
+html[data-product="laya"] .hero-panel[data-hero-panel="laya"] .hero-below,
 html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .hero-below {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -937,6 +938,7 @@ html[data-product="swara"] .hero-panel[data-hero-panel="swara"] .hero-below-quot
 html[data-product="aurashimmer"] .hero-panel[data-hero-panel="aurashimmer"] .hero-below-quote,
 html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-below-quote,
 html[data-product="martello"] .hero-panel[data-hero-panel="martello"] .hero-below-quote,
+html[data-product="laya"] .hero-panel[data-hero-panel="laya"] .hero-below-quote,
 html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .hero-below-quote {
   margin: 0;
   padding: 0;
@@ -949,6 +951,7 @@ html[data-product="swara"] .hero-panel[data-hero-panel="swara"] .hero-below-quot
 html[data-product="aurashimmer"] .hero-panel[data-hero-panel="aurashimmer"] .hero-below-quote p,
 html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-below-quote p,
 html[data-product="martello"] .hero-panel[data-hero-panel="martello"] .hero-below-quote p,
+html[data-product="laya"] .hero-panel[data-hero-panel="laya"] .hero-below-quote p,
 html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .hero-below-quote p {
   margin: 0;
   max-width: 22ch;
@@ -970,6 +973,7 @@ html[data-product="swara"] .hero-panel[data-hero-panel="swara"] .hero-listen-car
 html[data-product="aurashimmer"] .hero-panel[data-hero-panel="aurashimmer"] .hero-listen-card,
 html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-listen-card,
 html[data-product="martello"] .hero-panel[data-hero-panel="martello"] .hero-listen-card,
+html[data-product="laya"] .hero-panel[data-hero-panel="laya"] .hero-listen-card,
 html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .hero-listen-card {
   display: grid;
   gap: 12px;
@@ -982,6 +986,7 @@ html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .hero-list
 html[data-product="swara"] .hero-panel[data-hero-panel="swara"] .soundcloud-embed--playlist-compact,
 html[data-product="aurashimmer"] .hero-panel[data-hero-panel="aurashimmer"] .soundcloud-embed--playlist-compact,
 html[data-product="martello"] .hero-panel[data-hero-panel="martello"] .soundcloud-embed--playlist-compact,
+html[data-product="laya"] .hero-panel[data-hero-panel="laya"] .soundcloud-embed--playlist-compact,
 html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .soundcloud-embed--playlist-compact {
   display: block;
   width: 100%;
@@ -1000,6 +1005,7 @@ html[data-product="swara"] .hero-panel[data-hero-panel="swara"] .hero-listen-lin
 html[data-product="aurashimmer"] .hero-panel[data-hero-panel="aurashimmer"] .hero-listen-link,
 html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-listen-link,
 html[data-product="martello"] .hero-panel[data-hero-panel="martello"] .hero-listen-link,
+html[data-product="laya"] .hero-panel[data-hero-panel="laya"] .hero-listen-link,
 html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .hero-listen-link {
   display: inline-flex;
   align-items: center;
@@ -1017,6 +1023,7 @@ html[data-product="swara"] .hero-panel[data-hero-panel="swara"] .hero-listen-lin
 html[data-product="aurashimmer"] .hero-panel[data-hero-panel="aurashimmer"] .hero-listen-link:hover,
 html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-listen-link:hover,
 html[data-product="martello"] .hero-panel[data-hero-panel="martello"] .hero-listen-link:hover,
+html[data-product="laya"] .hero-panel[data-hero-panel="laya"] .hero-listen-link:hover,
 html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .hero-listen-link:hover {
   color: var(--text);
 }
@@ -1380,6 +1387,7 @@ html[data-product="martello"] .martello-buy-again .story-moment-title {
   html[data-product="aurashimmer"] .hero-panel[data-hero-panel="aurashimmer"] .hero-below,
 html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-below,
   html[data-product="martello"] .hero-panel[data-hero-panel="martello"] .hero-below,
+  html[data-product="laya"] .hero-panel[data-hero-panel="laya"] .hero-below,
   html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .hero-below {
     grid-template-columns: 1fr;
   }
@@ -1389,6 +1397,7 @@ html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-belo
   html[data-product="aurashimmer"] .hero-panel[data-hero-panel="aurashimmer"] .hero-below-quote p,
 html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-below-quote p,
   html[data-product="martello"] .hero-panel[data-hero-panel="martello"] .hero-below-quote p,
+  html[data-product="laya"] .hero-panel[data-hero-panel="laya"] .hero-below-quote p,
   html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .hero-below-quote p {
     max-width: none;
   }
@@ -1398,6 +1407,7 @@ html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-belo
   html[data-product="aurashimmer"] .hero-panel[data-hero-panel="aurashimmer"] .hero-listen-card,
 html[data-product="galleria"] .hero-panel[data-hero-panel="galleria"] .hero-listen-card,
   html[data-product="martello"] .hero-panel[data-hero-panel="martello"] .hero-listen-card,
+  html[data-product="laya"] .hero-panel[data-hero-panel="laya"] .hero-listen-card,
   html[data-product="membrana"] .hero-panel[data-hero-panel="membrana"] .hero-listen-card {
     max-width: none;
     justify-self: stretch;
@@ -8277,3 +8287,6 @@ html[data-product="quadrante"] .hero {
 @media (prefers-reduced-motion: reduce) {
  .site-header .site-menu-toggle__bars span, .site-header .site-nav .nav-link::after { transition: none; }
 }
+
+/* Keep the Laya preview aligned below the hero and clear of the sticky header. */
+html[data-product="laya"] #laya-listen { scroll-margin-top: 110px; }
