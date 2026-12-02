@@ -3,21 +3,41 @@
 name: Deploy and verify Pages
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  qualify-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Use Node 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Qualify candidate site without deploying
+        run: bash scripts/qualify-seo.sh --ci
+
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -26,43 +46,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Validate site assets
-        run: |
-          set -euo pipefail
-          node scripts/validate-site.mjs
-          test -f index.html
-          test -f CNAME
-          test -f assets/SwaraXT-Linux-x86_64-v1.2.2.tar.gz
-          python3 - <<'PY'
-          import hashlib
-          from pathlib import Path
-          linux = Path("assets/SwaraXT-Linux-x86_64-v1.2.2.tar.gz")
-          expected = "f66e95e9c8ab045fe59b6d0bdaed5b1ab4c31611648cfa2f4b7ede0878d554f6"
-          digest = hashlib.sha256(linux.read_bytes()).hexdigest()
-          if digest != expected:
-              raise SystemExit(f"Swara XT Linux checksum mismatch: {digest}")
-          print(f"Swara XT Linux checksum ok: {digest}")
-          PY
+      - name: Use Node 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
 
-      - name: Prepare Pages artifact
+      - name: Qualify and prepare Pages artifact
         run: |
           set -euo pipefail
-          mkdir -p pages-site
-          rsync -a \
-            --exclude '.git/' \
-            --exclude 'assets/downloads/' \
-            --exclude 'node_modules/' \
-            --exclude 'tools/' \
-            ./ pages-site/
-          printf '%s\n' "$GITHUB_SHA" > pages-site/deploy-sha.txt
+          export SITE_OUTPUT="$RUNNER_TEMP/montronedsp-seo/site/pages"
+          bash scripts/qualify-seo.sh --ci
+          printf '%s\n' "$GITHUB_SHA" > "$SITE_OUTPUT/deploy-sha.txt"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: pages-site
+          path: ${{ runner.temp }}/montronedsp-seo/site/pages
 
       - name: Deploy to GitHub Pages
         id: deployment

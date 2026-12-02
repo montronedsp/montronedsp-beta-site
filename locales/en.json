@@ -1,10 +1,4 @@
 {
-  "meta": {
-    "title": "MontroneDSP  -  Audio Plugins for Drum Synthesis and Experimental Sound",
-    "description": "MontroneDSP creates focused audio plugins for electronic music production, including MX2 drum synthesis for Mac, Windows, and Linux VST3.",
-    "ogTitle": "MontroneDSP  -  MX2 Drum Synthesis Plugins",
-    "ogDescription": "Surgical drum synthesis with classic machine attitude. MX2 is a synthesized drum instrument for Mac VST3/AU, Windows VST3, and Linux VST3."
-  },
   "lang": {
     "label": "Language",
     "aria": "Site language"
@@ -22,7 +16,9 @@
     "menu": "Menu",
     "products": "Products",
     "explore": "Explore",
-    "information": "Information"
+    "information": "Information",
+    "skip": "Skip to main content",
+    "catalogue": "Instruments & effects"
   },
   "store": {
     "guarantee": "7-day money-back guarantee on all store purchases."

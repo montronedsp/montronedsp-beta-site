@@ -1,377 +1,41 @@
+/* Mobile radial selector. The header has equivalent direct HTML links. */
 (function () {
-  const PUBLIC_PRODUCTS = ['aurashimmer', 'membrana', 'martello', 'swara', 'laya'];
-  const LOCALHOST_VISIBLE_PRODUCTS = ['aurashimmer', 'martello', 'swara', 'laya', 'membrana'];
-  const HIDDEN_SELECTOR_PRODUCTS = ['gardenia', 'seneca', 'stones', 'quadrante', 'galleria'];
-  /* Clockwise from top-left quadrant when 4 products (-45° start): Aura, Membrana, Swara, MX2 */
-  const WHEEL_CLOCKWISE = [
-    'aurashimmer',
-    'galleria',
-    'membrana',
-    'swara',
-    'martello',
-    'laya',
-    'stones',
-    'gardenia',
-    'quadrante',
-    'seneca'
-  ];
-  const isLocalHost = /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
-  const VALID_PRODUCTS = isLocalHost ? LOCALHOST_VISIBLE_PRODUCTS.slice() : PUBLIC_PRODUCTS.slice();
-  const WHEEL_PRODUCTS = VALID_PRODUCTS.slice();
-  const DESKTOP_PRODUCTS = VALID_PRODUCTS.slice();
-  const PRODUCT_ORDER = VALID_PRODUCTS.slice();
-  const DEFAULT_PRODUCT = 'swara';
-  const WHEEL_LAYOUT_RADIUS = 38;
-  const SWITCH_OUT_MS = 160;
-  const REVEAL_MS = 220;
-  const MOBILE_WHEEL_QUERY = '(max-width: 768px)';
-  const root = document.documentElement;
-  const body = document.body;
-  const controls = Array.from(document.querySelectorAll('[data-product-control]'));
-  const panels = Array.from(document.querySelectorAll('[data-hero-panel]'));
-  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  'use strict';
   const wheel = document.getElementById('product-wheel');
+  if (!wheel) return;
+
+  const WHEEL_CLOCKWISE = ['aurashimmer', 'membrana', 'swara', 'martello', 'laya'];
+  const WHEEL_LAYOUT_RADIUS = 38;
+  const body = document.body;
   const wheelTrigger = document.getElementById('product-wheel-trigger');
-  const wheelStage = wheel ? wheel.querySelector('.product-wheel-stage') : null;
-  const wheelBackdrop = wheel ? wheel.querySelector('.product-wheel-backdrop') : null;
-  const wheelSegments = wheel ? Array.from(wheel.querySelectorAll('.product-wheel-segment')) : [];
-  const wheelWedges = wheel ? Array.from(wheel.querySelectorAll('[data-wheel-wedge]')) : [];
-  const wheelHubName = wheel ? wheel.querySelector('[data-wheel-hub-name]') : null;
-  const wheelHubType = wheel ? wheel.querySelector('[data-wheel-hub-type]') : null;
-  const wheelTriggerName = document.querySelector('[data-wheel-trigger-name]');
-  const desktopSelector = document.querySelector('[data-product-selector-desktop]');
-  const desktopSelectorTrigger = document.querySelector('[data-desktop-selector-trigger]');
-  const desktopSelectorPanel = desktopSelector ? desktopSelector.querySelector('.product-selector-desktop-panel') : null;
-  const desktopSelectorName = document.querySelector('[data-desktop-selector-name]');
-  const desktopSelectorType = document.querySelector('[data-desktop-selector-type]');
-  const mobileWheelQuery = window.matchMedia(MOBILE_WHEEL_QUERY);
-  let switching = false;
-  let pendingRequest = null;
-  let switchTimers = [];
+  const wheelStage = wheel.querySelector('.product-wheel-stage');
+  const wheelBackdrop = wheel.querySelector('.product-wheel-backdrop');
+  const wheelSegments = Array.from(wheel.querySelectorAll('.product-wheel-segment'));
+  const wheelWedges = Array.from(wheel.querySelectorAll('[data-wheel-wedge]'));
+  const wheelHubName = wheel.querySelector('[data-wheel-hub-name]');
+  const wheelHubType = wheel.querySelector('[data-wheel-hub-type]');
+  const mobileWheelQuery = window.matchMedia('(max-width: 768px)');
+  const product = document.documentElement.dataset.product;
   let wheelOpen = false;
-  let desktopSelectorOpen = false;
   let wheelPreviewProduct = null;
   let suppressBackdropClose = false;
   let wheelRestoreFocus = null;
 
-  const isHubPage = Boolean(document.getElementById('hero-panel-martello'));
-
-  if (!controls.length && !wheel) return;
-
-  if (isLocalHost) {
-    root.classList.add('is-local-host');
-  }
-
-  function isHiddenSelectorProduct(product) {
-    return HIDDEN_SELECTOR_PRODUCTS.indexOf(product) !== -1;
-  }
-
-  function isSelectableProduct(product, surface) {
-    if (!product || isHiddenSelectorProduct(product)) return false;
-    const products = surface === 'wheel' ? WHEEL_PRODUCTS : DESKTOP_PRODUCTS;
-    return products.indexOf(product) !== -1;
-  }
-
-  controls.forEach(function (control) {
-    const surface = control.dataset.productSurface || 'desktop';
-    control.hidden = !isSelectableProduct(control.dataset.product, surface);
-  });
-
-  wheelSegments.forEach(function (segment) {
-    segment.hidden = !isSelectableProduct(segment.dataset.product, 'wheel');
-  });
-
-  wheelWedges.forEach(function (wedge) {
-    if (wedge.dataset.wheelWedge) {
-      wedge.hidden = !isSelectableProduct(wedge.dataset.wheelWedge, 'wheel');
-    }
-  });
-
-  const productMeta = {
-    martello: { name: 'MX2', type: 'Drum Synthesizer' },
-    aurashimmer: { name: 'Aura Shimmer', type: 'Reverb · 50% off' },
-    swara: { name: 'Swara XT', type: 'Hybrid Monosynth' },
-    gardenia: { name: 'Gardenia', type: 'Polyphonic Synthesizer' },
-    quadrante: { name: 'Quadrante', type: 'FM Synthesizer' },
-    galleria: { name: 'Galleria', type: 'Environmental Processor' },
-    membrana: { name: 'Membrana', type: 'Multimodal Synth' },
-    laya: { name: 'Laya', type: 'Generative Drums' },
-    seneca: { name: 'Seneca', type: 'Kick Rumble Generator' },
-    stones: { name: 'Stones', type: 'MIDI Workstation · Linux' }
-  };
-
-  function refreshProductMetaFromI18n() {
-    const i18n = window.MontroneI18n;
-    if (!i18n || typeof i18n.t !== 'function') return;
-    Object.keys(productMeta).forEach(function (id) {
-      const type = i18n.t('products.' + id + '.type');
-      if (type) productMeta[id].type = type;
-    });
-  }
-
-  refreshProductMetaFromI18n();
-  if (window.MontroneI18n && typeof window.MontroneI18n.onChange === 'function') {
-    window.MontroneI18n.onChange(function () {
-      refreshProductMetaFromI18n();
-      updateWheelChrome(getCurrentProduct(), wheelPreviewProduct);
-      updateDesktopChrome(getCurrentProduct());
-    });
-  }
-
-  function normalizeProduct(product) {
-    return VALID_PRODUCTS.includes(product) ? product : DEFAULT_PRODUCT;
-  }
-
   function getCurrentProduct() {
-    if (isHubPage) {
-      return normalizeProduct(root.dataset.product || DEFAULT_PRODUCT);
+    return product;
+  }
+
+  function updateWheelChrome(current, preview = current) {
+    for (const segment of wheelSegments) {
+      segment.classList.toggle('is-active', segment.dataset.product === current);
+      segment.classList.toggle('is-highlighted', segment.dataset.product === preview);
     }
-
-    const standalone = root.dataset.product;
-    return productMeta[standalone] ? standalone : DEFAULT_PRODUCT;
-  }
-
-  function productDestination(product) {
-    if (!isHubPage) {
-      const destination = new URL('products.html', window.location.href);
-      destination.search = window.location.search;
-      destination.hash = product;
-      return destination.href;
-    }
-    return null;
-  }
-
-  function updateHistory(product, mode) {
-    if (mode === 'push') history.pushState({ product: product }, '', '#' + product);
-    if (mode === 'replace') history.replaceState({ product: product }, '', '#' + product);
-  }
-
-  function requestProduct(product, options) {
-    const opts = options || {};
-    if (isHiddenSelectorProduct(product) || !VALID_PRODUCTS.includes(product)) return;
-    const nextProduct = normalizeProduct(product);
-
-    const destination = productDestination(nextProduct);
-    if (destination) {
-      window.location.href = destination;
-      return;
-    }
-
-    if (nextProduct === getCurrentProduct() && !switching) return;
-    if (switching) {
-      pendingRequest = { product: nextProduct, options: opts };
-      return;
-    }
-    applyProduct(nextProduct, opts);
-  }
-
-  function switchDirection(fromProduct, toProduct) {
-    const from = normalizeProduct(fromProduct);
-    const to = normalizeProduct(toProduct);
-    if (from === to) return 'forward';
-    const fromIndex = PRODUCT_ORDER.indexOf(from);
-    const toIndex = PRODUCT_ORDER.indexOf(to);
-    return toIndex > fromIndex ? 'forward' : 'backward';
-  }
-
-  function setThemeColor(product) {
-    if (!themeMeta) return;
-    const colors = {
-      martello: '#101312',
-      aurashimmer: '#101312',
-      swara: '#101312',
-      galleria: '#120818',
-      membrana: '#0a0812',
-      laya: '#000000',
-      seneca: '#080c12',
-      stones: '#080c12',
-      gardenia: '#08120e',
-      quadrante: '#080c12'
-    };
-    themeMeta.setAttribute('content', colors[product] || colors.martello);
-  }
-
-  function updateDesktopChrome(currentProduct) {
-    if (!desktopSelector) return;
-    const meta = productMeta[currentProduct] || productMeta.martello;
-    if (desktopSelectorName) desktopSelectorName.textContent = meta.name;
-    if (desktopSelectorType) desktopSelectorType.textContent = meta.type;
-  }
-
-  function updateWheelChrome(currentProduct, previewProduct) {
-    if (!wheel) return;
-
-    const preview = previewProduct || currentProduct;
-    const currentMeta = productMeta[currentProduct] || productMeta.martello;
-    const previewMeta = productMeta[preview] || productMeta.martello;
-
-    wheelSegments.forEach(function (segment) {
-      const segmentProduct = segment.dataset.product;
-      segment.classList.toggle('is-active', segmentProduct === currentProduct);
-      segment.classList.toggle('is-highlighted', segmentProduct === preview);
-    });
-
-    wheelWedges.forEach(function (wedge) {
+    for (const wedge of wheelWedges) {
       wedge.classList.toggle('is-highlighted', wedge.dataset.wheelWedge === preview);
-    });
-
-    if (wheelHubName) wheelHubName.textContent = previewMeta.name;
-    if (wheelHubType) wheelHubType.textContent = previewMeta.type;
-    if (wheelTriggerName) wheelTriggerName.textContent = currentMeta.name;
-  }
-
-  function updateTabs(product) {
-    controls.forEach(function (control) {
-      const isActive = control.dataset.product === product;
-      control.classList.toggle('is-active', isActive);
-      if (control.getAttribute('role') === 'tab' || control.getAttribute('role') === 'option') {
-        control.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        control.tabIndex = isActive ? 0 : -1;
-      }
-    });
-    updateWheelChrome(product);
-    updateDesktopChrome(product);
-  }
-
-  function updatePanels(product) {
-    panels.forEach(function (panel) {
-      const isActive = panel.dataset.heroPanel === product;
-      panel.classList.toggle('is-active', isActive);
-      panel.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-    });
-  }
-
-  window.matchMedia('(min-width: 769px)').addEventListener('change', function () {
-    setThemeColor(getCurrentProduct());
-  });
-
-  function headerLogoProduct(product) {
-    if (root.dataset.product === 'site') return 'swara';
-    if (product === 'martello') return 'martello';
-    if (product === 'aurashimmer' || product === 'galleria' || product === 'membrana') return 'aurashimmer';
-    if (product === 'swara' || product === 'seneca' || product === 'stones' || product === 'laya' || product === 'gardenia' || product === 'quadrante') return 'swara';
-    return 'aurashimmer';
-  }
-
-  function updateLogos(product) {
-    const nextProduct = normalizeProduct(product);
-    const logoProduct = headerLogoProduct(nextProduct);
-    const useCrispLockup = root.classList.contains('is-linux') || window.matchMedia('(max-width: 960px)').matches;
-    const hasMobileVariant = Array.from(document.querySelectorAll('.brand-logo-variant[data-logo]')).some(function (logo) {
-      return logo.dataset.logo === logoProduct && logo.classList.contains('brand-logo--mobile');
-    });
-
-    document.querySelectorAll('.brand-logo-variant[data-logo]').forEach(function (logo) {
-      const isCurrentProduct = logo.dataset.logo === logoProduct;
-      const isMobileVariant = logo.classList.contains('brand-logo--mobile');
-      const isActive = isCurrentProduct && (useCrispLockup ? (hasMobileVariant ? isMobileVariant : !isMobileVariant) : !isMobileVariant);
-
-      logo.classList.toggle('is-active', isActive);
-      logo.setAttribute('aria-hidden', isActive ? 'false' : 'true');
-    });
-  }
-
-  function clearSwitchClasses() {
-    switchTimers.forEach(function (timer) { window.clearTimeout(timer); });
-    switchTimers = [];
-    root.classList.remove(
-      'theme-animating',
-      'product-switch-out',
-      'product-switch-in',
-      'product-reveal'
-    );
-    body.classList.remove('product-switching');
-    root.removeAttribute('data-switch-direction');
-    switching = false;
-  }
-
-  function finishProductSwitch() {
-    root.classList.remove('product-reveal', 'theme-animating');
-    body.classList.remove('product-switching');
-    root.removeAttribute('data-switch-direction');
-    switching = false;
-    restoreMobileViewport();
-    if (pendingRequest) {
-      const nextRequest = pendingRequest;
-      pendingRequest = null;
-      if (nextRequest.product !== getCurrentProduct()) requestProduct(nextRequest.product, nextRequest.options);
     }
-  }
-
-  function applyProductImmediate(product) {
-    const nextProduct = normalizeProduct(product);
-    const previousProduct = getCurrentProduct();
-    clearSwitchClasses();
-    root.dataset.product = nextProduct;
-    if (isHubPage && previousProduct !== nextProduct) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
-    updateTabs(nextProduct);
-    updatePanels(nextProduct);
-    updateLogos(nextProduct);
-    setThemeColor(nextProduct);
-    restoreMobileViewport();
-    root.classList.add('product-booted');
-  }
-
-  function applyProduct(product, options) {
-    const opts = options || {};
-    const nextProduct = normalizeProduct(product);
-    const currentProduct = getCurrentProduct();
-
-    if (!isHubPage) {
-      requestProduct(product, opts);
-      return;
-    }
-
-    if (nextProduct === currentProduct && !opts.force) return;
-
-    if (opts.skipAnimation) {
-      updateHistory(nextProduct, opts.historyMode);
-      applyProductImmediate(nextProduct);
-      return;
-    }
-
-    updateHistory(nextProduct, opts.historyMode);
-    if (isHubPage && nextProduct !== currentProduct) {
-      window.scrollTo({ top: 0, behavior: opts.skipAnimation ? 'auto' : 'smooth' });
-    }
-    switching = true;
-
-    const direction = switchDirection(currentProduct, nextProduct);
-    root.dataset.switchDirection = direction;
-    body.classList.add('product-switching');
-    root.classList.add('theme-animating', 'product-switch-out');
-
-    switchTimers.push(window.setTimeout(function () {
-      root.dataset.product = nextProduct;
-      updateTabs(nextProduct);
-      updatePanels(nextProduct);
-      updateLogos(nextProduct);
-      setThemeColor(nextProduct);
-      restoreMobileViewport();
-
-      root.classList.remove('product-switch-out');
-      root.classList.add('product-switch-in');
-
-      switchTimers.push(window.setTimeout(function () {
-        root.classList.remove('product-switch-in');
-        root.classList.add('product-reveal');
-
-        switchTimers.push(window.setTimeout(finishProductSwitch, REVEAL_MS));
-      }, 32));
-    }, SWITCH_OUT_MS));
-  }
-
-  function restoreMobileViewport() {
-    if (!mobileWheelQuery.matches) return;
-    const meta = document.querySelector('meta[name="viewport"]');
-    if (!meta) return;
-    const base = 'width=device-width, initial-scale=1';
-    meta.setAttribute('content', base + ', maximum-scale=1');
-    window.requestAnimationFrame(function () {
-      meta.setAttribute('content', base);
-    });
+    const selected = wheelSegments.find(segment => segment.dataset.product === preview);
+    wheelHubName.textContent = selected.querySelector('.product-wheel-segment-name').textContent;
+    wheelHubType.textContent = selected.dataset.wheelLabel;
   }
 
   function pointerCoords(event) {
@@ -385,9 +49,7 @@
   }
 
   function visibleWheelSegments() {
-    return wheelSegments.filter(function (segment) {
-      return isSelectableProduct(segment.dataset.product, 'wheel') && !segment.hidden;
-    }).sort(function (a, b) {
+    return wheelSegments.slice().sort(function (a, b) {
       return WHEEL_CLOCKWISE.indexOf(a.dataset.product) - WHEEL_CLOCKWISE.indexOf(b.dataset.product);
     });
   }
@@ -441,9 +103,6 @@
       }
     });
 
-    wheelWedges.forEach(function (wedge) {
-      if (!isSelectableProduct(wedge.dataset.wheelWedge, 'wheel')) wedge.hidden = true;
-    });
   }
 
   function segmentFromPoint(clientX, clientY) {
@@ -494,7 +153,6 @@
   }
 
   function selectSegment(product) {
-    if (!isSelectableProduct(product, 'wheel')) return;
     setWheelPreview(product);
     closeWheel(true);
   }
@@ -522,6 +180,7 @@
 
     if (wheelTrigger) {
       wheelTrigger.setAttribute('aria-expanded', 'true');
+      wheelTrigger.inert = true;
     }
 
     layoutWheel();
@@ -547,72 +206,20 @@
 
     if (wheelTrigger) {
       wheelTrigger.setAttribute('aria-expanded', 'false');
+      wheelTrigger.inert = false;
     }
 
     wheelPreviewProduct = null;
     updateWheelChrome(currentProduct);
 
     if (applySelection && chosenProduct !== currentProduct) {
-      requestProduct(chosenProduct, { historyMode: 'push' });
+      const link = document.querySelector('.studio-product-options [data-route-product="' + chosenProduct + '"]');
+      if (link) window.location.assign(link.href);
     }
 
     const focusTarget = wheelRestoreFocus || wheelTrigger;
     wheelRestoreFocus = null;
     if (focusTarget && typeof focusTarget.focus === 'function') focusTarget.focus();
-  }
-
-  function closeDesktopSelector() {
-    if (!desktopSelector || !desktopSelectorOpen) return;
-    desktopSelectorOpen = false;
-    desktopSelector.classList.remove('is-open');
-    if (desktopSelectorTrigger) desktopSelectorTrigger.setAttribute('aria-expanded', 'false');
-    if (desktopSelectorPanel) desktopSelectorPanel.hidden = true;
-  }
-
-  function openDesktopSelector() {
-    if (!desktopSelector || !desktopSelectorTrigger || !desktopSelectorPanel || desktopSelectorOpen) return;
-    if (mobileWheelQuery.matches) return;
-    desktopSelectorOpen = true;
-    desktopSelector.classList.add('is-open');
-    desktopSelectorTrigger.setAttribute('aria-expanded', 'true');
-    desktopSelectorPanel.hidden = false;
-    const activeOption = Array.from(desktopSelectorPanel.querySelectorAll('[data-product-control]')).find(function (option) {
-      return option.dataset.product === getCurrentProduct() && !option.hidden;
-    });
-    if (activeOption) activeOption.focus();
-  }
-
-  function toggleDesktopSelector() {
-    if (desktopSelectorOpen) closeDesktopSelector();
-    else openDesktopSelector();
-  }
-
-  function bindDesktopSelector() {
-    if (!desktopSelector || !desktopSelectorTrigger || !desktopSelectorPanel) return;
-
-    desktopSelectorTrigger.addEventListener('click', function (event) {
-      if (mobileWheelQuery.matches) return;
-      event.preventDefault();
-      event.stopPropagation();
-      toggleDesktopSelector();
-    });
-
-    document.addEventListener('click', function (event) {
-      if (!desktopSelectorOpen || !desktopSelector.contains(event.target)) closeDesktopSelector();
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (!desktopSelectorOpen) return;
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        closeDesktopSelector();
-        desktopSelectorTrigger.focus();
-      }
-    });
-
-    mobileWheelQuery.addEventListener('change', function (event) {
-      if (event.matches) closeDesktopSelector();
-    });
   }
 
   function bindWheel() {
@@ -731,74 +338,7 @@
     layoutWheel();
   }
 
-  controls.forEach(function (control) {
-    control.addEventListener('click', function () {
-      if (control.dataset.productSurface === 'wheel') return;
-      if (wheelOpen && mobileWheelQuery.matches) return;
-      if (control.dataset.productSurface === 'desktop') closeDesktopSelector();
-      requestProduct(control.dataset.product, { historyMode: 'push' });
-    });
-
-    control.addEventListener('keydown', function (event) {
-      if (control.getAttribute('role') !== 'tab') return;
-
-      const tabControls = controls.filter(function (item) {
-        return item.getAttribute('role') === 'tab' && !item.hidden;
-      });
-      const index = tabControls.indexOf(control);
-      if (index < 0) return;
-
-      if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-        event.preventDefault();
-        const direction = event.key === 'ArrowRight' ? 1 : -1;
-        const nextIndex = (index + direction + tabControls.length) % tabControls.length;
-        tabControls[nextIndex].focus();
-        requestProduct(tabControls[nextIndex].dataset.product, { historyMode: 'push' });
-      }
-    });
-  });
-
   bindWheel();
-  bindDesktopSelector();
-
-  function productFromLocalQuery() {
-    if (!isLocalHost) return null;
-    const local = new URLSearchParams(window.location.search).get('local');
-    return VALID_PRODUCTS.includes(local) ? local : null;
-  }
-
-  function productFromHash() {
-    const hash = window.location.hash.replace(/^#/, '');
-    if (VALID_PRODUCTS.includes(hash)) return hash;
-    return productFromLocalQuery();
-  }
-
-  function syncProductFromLocation() {
-    const product = productFromHash();
-    if (!product) {
-      if (window.location.hash) updateHistory(DEFAULT_PRODUCT, 'replace');
-      if (getCurrentProduct() !== DEFAULT_PRODUCT) requestProduct(DEFAULT_PRODUCT, { skipAnimation: true });
-      return;
-    }
-    if (product !== getCurrentProduct()) requestProduct(product, { skipAnimation: true });
-  }
-
-  if (isHubPage) {
-    const requestedProduct = productFromHash();
-    const initialProduct = requestedProduct || DEFAULT_PRODUCT;
-    if (!requestedProduct && window.location.hash) {
-      history.replaceState({ product: initialProduct }, '', '#' + initialProduct);
-    }
-    applyProduct(initialProduct, { skipAnimation: true, force: true });
-    window.addEventListener('popstate', syncProductFromLocation);
-    window.addEventListener('hashchange', syncProductFromLocation);
-    return;
-  }
-
-  const currentProduct = getCurrentProduct();
-  setThemeColor(currentProduct);
-  updateLogos(currentProduct);
-  updateWheelChrome(currentProduct);
-  updateDesktopChrome(currentProduct);
-  root.classList.add('product-booted');
+  updateWheelChrome(product);
+  wheelTrigger.hidden = false;
 })();

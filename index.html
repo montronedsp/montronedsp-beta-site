@@ -7,14 +7,9 @@
   <meta name="description" content="Independent instruments and effects for electronic music. Explore SWARA XT, MX2, Aura Shimmer and the instruments in development at MontroneDSP." />
   <meta name="theme-color" content="#101312" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="stylesheet" href="montronedsp-fonts.css?v=letterfit-20261120" />
+  <link rel="stylesheet" href="montronedsp-fonts.css?v=seo-latin-1" />
   <link rel="stylesheet" href="style.css?v=headerNavigation1" />
   <link rel="stylesheet" href="assets/home-presentation.css?v=1" />
-  <script>
-    if (/^#(swara|martello|aurashimmer|laya|membrana)$/.test(location.hash)) {
-      location.replace('products.html' + location.search + location.hash);
-    }
-  </script>
   <link rel="stylesheet" href="assets/studio-header.css?v=2" />
 </head>
 <body>
@@ -23,7 +18,7 @@
     <header class="site-header site-header--studio">
       <div class="container header-inner">
         <a class="home-brand" href="./" aria-label="MontroneDSP home" data-i18n-aria="nav.homeAria"><img src="assets/branding/montrone_dsp_logo_header_mono.svg" alt="MontroneDSP" width="727" height="164" /></a>
-        <details class="studio-product-selector"><summary class="home-product-link"><span data-i18n="landing.navProducts">Instruments &amp; effects</span></summary><div class="studio-product-options"><a href="products.html#swara"><strong>SWARA XT</strong><span data-i18n="products.swara.type">Hybrid Monosynth</span></a><a href="products.html#martello"><strong>MX2</strong><span data-i18n="products.martello.type">Drum Synthesizer</span></a><a href="products.html#aurashimmer"><strong>Aura Shimmer</strong><span data-i18n="products.aurashimmer.type">Reverb</span></a><a href="products.html#laya"><strong>Laya</strong><span data-i18n="products.laya.type">Generative Drums</span></a><a href="products.html#membrana"><strong>Membrana</strong><span data-i18n="products.membrana.type">Multimodal Synth</span></a></div></details>
+        <details class="studio-product-selector"><summary class="home-product-link"><span data-i18n="landing.navProducts">Instruments &amp; effects</span></summary><div class="studio-product-options"><a href="/products/swara-xt/"><strong>SWARA XT</strong><span data-i18n="products.swara.type">Hybrid Monosynth</span></a><a href="/products/mx2/"><strong>MX2</strong><span data-i18n="products.martello.type">Drum Synthesizer</span></a><a href="/products/aura-shimmer/"><strong>Aura Shimmer</strong><span data-i18n="products.aurashimmer.type">Reverb</span></a><a href="/products/laya/"><strong>Laya</strong><span data-i18n="products.laya.type">Generative Drums</span></a><a href="/products/membrana/"><strong>Membrana</strong><span data-i18n="products.membrana.type">Multimodal Synth</span></a></div></details>
         <div class="site-header-actions">
           <nav class="site-nav" aria-label="Main navigation" data-i18n-aria="nav.mainAria">
             <a class="nav-link nav-link--store" href="https://store.montronedsp.com/" target="_blank" rel="noopener noreferrer" data-i18n="nav.store">Store</a>
@@ -48,7 +43,7 @@
         <div class="container site-mobile-panel__inner">
           <nav class="site-mobile-nav" aria-label="Main navigation" data-i18n-aria="nav.mainAria">
             <span class="site-mobile-nav__label" data-i18n="nav.explore">Explore</span>
-            <details class="studio-product-selector studio-product-selector--mobile"><summary class="site-mobile-link"><span data-i18n="nav.products">Products</span></summary><div class="studio-product-options"><a href="products.html#swara"><strong>SWARA XT</strong><span data-i18n="products.swara.type">Hybrid Monosynth</span></a><a href="products.html#martello"><strong>MX2</strong><span data-i18n="products.martello.type">Drum Synthesizer</span></a><a href="products.html#aurashimmer"><strong>Aura Shimmer</strong><span data-i18n="products.aurashimmer.type">Reverb</span></a><a href="products.html#laya"><strong>Laya</strong><span data-i18n="products.laya.type">Generative Drums</span></a><a href="products.html#membrana"><strong>Membrana</strong><span data-i18n="products.membrana.type">Multimodal Synth</span></a></div></details>
+            <details class="studio-product-selector studio-product-selector--mobile"><summary class="site-mobile-link"><span data-i18n="nav.products">Products</span></summary><div class="studio-product-options"><a href="/products/swara-xt/"><strong>SWARA XT</strong><span data-i18n="products.swara.type">Hybrid Monosynth</span></a><a href="/products/mx2/"><strong>MX2</strong><span data-i18n="products.martello.type">Drum Synthesizer</span></a><a href="/products/aura-shimmer/"><strong>Aura Shimmer</strong><span data-i18n="products.aurashimmer.type">Reverb</span></a><a href="/products/laya/"><strong>Laya</strong><span data-i18n="products.laya.type">Generative Drums</span></a><a href="/products/membrana/"><strong>Membrana</strong><span data-i18n="products.membrana.type">Multimodal Synth</span></a></div></details>
             <a class="site-mobile-link" href="https://store.montronedsp.com/" target="_blank" rel="noopener noreferrer" data-i18n="nav.store">Store</a>
             <a class="site-mobile-link" href="about.html" data-i18n="nav.about">About</a>
             <a class="site-mobile-link" href="contact.html" data-i18n="nav.contact">Contact</a>
@@ -68,19 +63,19 @@
       <section class="home-collection container" id="instruments" aria-labelledby="collection-title">
         <header class="home-section-heading"><p class="home-label" data-i18n="landing.catalogue">01 / THE COLLECTION</p><div><h2 id="collection-title" data-i18n="landing.catalogueTitle">Find your next instrument.</h2><p data-i18n="landing.catalogueBody">From the first drum hit to the space around it. Each instrument has a clear purpose and a sound of its own.</p></div></header>
         <article class="home-instrument home-instrument--swara">
-              <a class="home-instrument-image" href="products.html#swara"><img src="assets/screenshots/swara/editorial/windows/hero-jungle-2400.webp" srcset="assets/screenshots/swara/editorial/windows/hero-jungle-800.webp 800w, assets/screenshots/swara/editorial/windows/hero-jungle-1600.webp 1600w, assets/screenshots/swara/editorial/windows/hero-jungle-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1200px) 90vw, 1200px" width="2400" height="1123" alt="SWARA XT interface in the Jungle finish" data-i18n-alt="landing.swaraAlt" loading="lazy" decoding="async" /></a>
-              <div class="home-instrument-copy"><div><p class="home-label" data-i18n="landing.swaraType">Hybrid monosynth &amp; sequencer</p><h3><a href="products.html#swara">SWARA XT</a></h3><p data-i18n="landing.swaraBody">A wide synthesis vocabulary, resonant filters and an integrated sequencer. Build the sound, then give it movement.</p></div><a class="home-link" href="products.html#swara" data-i18n="landing.discover">Explore</a></div>
+              <a class="home-instrument-image" href="/products/swara-xt/"><img src="assets/screenshots/swara/editorial/windows/hero-jungle-2400.webp" srcset="assets/screenshots/swara/editorial/windows/hero-jungle-800.webp 800w, assets/screenshots/swara/editorial/windows/hero-jungle-1600.webp 1600w, assets/screenshots/swara/editorial/windows/hero-jungle-2400.webp 2400w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1200px) 90vw, 1200px" width="2400" height="1123" alt="SWARA XT interface in the Jungle finish" data-i18n-alt="landing.swaraAlt" loading="lazy" decoding="async" /></a>
+              <div class="home-instrument-copy"><div><p class="home-label" data-i18n="landing.swaraType">Hybrid monosynth &amp; sequencer</p><h3><a href="/products/swara-xt/">SWARA XT</a></h3><p data-i18n="landing.swaraBody">A wide synthesis vocabulary, resonant filters and an integrated sequencer. Build the sound, then give it movement.</p></div><a class="home-link" href="/products/swara-xt/" data-i18n="landing.discover">Explore</a></div>
             </article>
         <div class="home-product-pair"><article class="home-instrument home-instrument--martello">
-              <a class="home-instrument-image" href="products.html#martello"><img src="assets/screenshots/martello/mx2-final-dark-960.webp" alt="MX2 drum synthesis interface" data-i18n-alt="landing.mx2Alt" width="1200" height="750" loading="lazy" decoding="async" /></a>
-              <div class="home-instrument-copy"><div><p class="home-label" data-i18n="landing.mx2Type">Drum synthesizer</p><h3><a href="products.html#martello">MX2</a></h3><p data-i18n="landing.mx2Body">Six playable voices and two synthesis engines. Shape the body, texture and motion of your own drum kit.</p></div><a class="home-link" href="products.html#martello" data-i18n="landing.discover">Explore</a></div>
+              <a class="home-instrument-image" href="/products/mx2/"><img src="assets/screenshots/martello/mx2-final-dark-960.webp" alt="MX2 drum synthesis interface" data-i18n-alt="landing.mx2Alt" width="1200" height="750" loading="lazy" decoding="async" /></a>
+              <div class="home-instrument-copy"><div><p class="home-label" data-i18n="landing.mx2Type">Drum synthesizer</p><h3><a href="/products/mx2/">MX2</a></h3><p data-i18n="landing.mx2Body">Six playable voices and two synthesis engines. Shape the body, texture and motion of your own drum kit.</p></div><a class="home-link" href="/products/mx2/" data-i18n="landing.discover">Explore</a></div>
             </article><article class="home-instrument home-instrument--aurashimmer">
-              <a class="home-instrument-image" href="products.html#aurashimmer"><img src="assets/screenshots/Aura_Visualizer_Active_Pluginval.png" alt="Aura Shimmer interface and visualizer" data-i18n-alt="landing.auraAlt" width="1200" height="750" loading="lazy" decoding="async" /></a>
-              <div class="home-instrument-copy"><div><p class="home-label" data-i18n="landing.auraType">Shimmer reverb</p><h3><a href="products.html#aurashimmer">Aura Shimmer</a></h3><p data-i18n="landing.auraBody">Space, pitch and harmonic motion. A reverb for placing a sound in a room—or taking it somewhere else.</p></div><a class="home-link" href="products.html#aurashimmer" data-i18n="landing.discover">Explore</a></div>
+              <a class="home-instrument-image" href="/products/aura-shimmer/"><img src="/assets/screenshots/aura/aura-shimmer-visualizer-768.webp" srcset="/assets/screenshots/aura/aura-shimmer-visualizer-768.webp 768w, /assets/screenshots/aura/aura-shimmer-visualizer-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 32px), 600px" alt="Aura Shimmer interface and visualizer" data-i18n-alt="landing.auraAlt" width="1200" height="750" loading="lazy" decoding="async" /></a>
+              <div class="home-instrument-copy"><div><p class="home-label" data-i18n="landing.auraType">Shimmer reverb</p><h3><a href="/products/aura-shimmer/">Aura Shimmer</a></h3><p data-i18n="landing.auraBody">Space, pitch and harmonic motion. A reverb for placing a sound in a room—or taking it somewhere else.</p></div><a class="home-link" href="/products/aura-shimmer/" data-i18n="landing.discover">Explore</a></div>
             </article></div>
         <div class="home-development">
-          <article><p class="home-label" data-i18n="landing.development">IN DEVELOPMENT</p><h3><a href="products.html#laya">Laya</a></h3><p class="home-development-type" data-i18n="landing.layaType">Generative Drums</p><p data-i18n="landing.layaBody">Drum voices and rule-based sequencing. Move between repetition and variation from one performance instrument.</p><a class="home-link" href="products.html#laya" data-i18n="landing.discover">Explore</a></article>
-          <article><p class="home-label" data-i18n="landing.development">IN DEVELOPMENT</p><h3><a href="products.html#membrana">Membrana</a></h3><p class="home-development-type" data-i18n="landing.membranaType">Multimodal synthesizer</p><p data-i18n="landing.membranaBody">An instrument in development, exploring a different approach to synthesis. Discover the current preview.</p><a class="home-link" href="products.html#membrana" data-i18n="landing.discover">Explore</a></article>
+          <article><p class="home-label" data-i18n="landing.development">IN DEVELOPMENT</p><h3><a href="/products/laya/">Laya</a></h3><p class="home-development-type" data-i18n="landing.layaType">Generative Drums</p><p data-i18n="landing.layaBody">Drum voices and rule-based sequencing. Move between repetition and variation from one performance instrument.</p><a class="home-link" href="/products/laya/" data-i18n="landing.discover">Explore</a></article>
+          <article><p class="home-label" data-i18n="landing.development">IN DEVELOPMENT</p><h3><a href="/products/membrana/">Membrana</a></h3><p class="home-development-type" data-i18n="landing.membranaType">Multimodal synthesizer</p><p data-i18n="landing.membranaBody">An instrument in development, exploring a different approach to synthesis. Discover the current preview.</p><a class="home-link" href="/products/membrana/" data-i18n="landing.discover">Explore</a></article>
         </div>
       </section>
       <section class="home-approach container" aria-labelledby="approach-title">
@@ -144,7 +139,6 @@
       </div>
     </footer>
   </div>
-  <script src="i18n.js?v=studioHeader1"></script>
   <script src="assets/site-navigation.js?v=studioSelector1" defer></script>
 </body>
 </html>
