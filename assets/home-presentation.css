@@ -176,3 +176,19 @@ html.home-page {
 @media (max-width: 700px) {
   .home-page .home-visual-game { padding: 42px 0 52px; }
 }
+
+/* The catalogue shares the landing page's cards. */
+.catalogue-page .home-collection { padding-top: clamp(42px, 8vw, 100px); }
+.catalogue-page .home-section-heading h1 {
+  font: inherit;
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.catalogue-page .home-instrument h2,
+.catalogue-page .home-development h2 {
+  margin: 0;
+  font: inherit;
+  font-size: clamp(1.75rem, 4vw, 3.75rem);
+  line-height: 1;
+}

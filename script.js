@@ -45,7 +45,7 @@
     if (!root) return;
     const slides = Array.from(root.querySelectorAll(slideSelector));
     const tabs = Array.from(root.querySelectorAll(tabSelector));
-    if (!slides.length || !tabs.length) return;
+    if (!slides.length || tabs.length !== slides.length) return;
 
     const AUTO_MS = 4200;
     let index = Math.max(0, slides.findIndex(function (slide) {
@@ -98,9 +98,28 @@
       else stopTimer();
     }
 
-    tabs.forEach(function (tab, i) {
+    const prefix = (productId === 'martello' ? 'mx2' : productId) + '-finish-';
+    tabs.forEach(function (tab, index) {
+      const slide = slides[index];
+      tab.id = prefix + 'tab-' + tab.dataset.skinTab;
+      slide.id = prefix + 'panel-' + tab.dataset.skinTab;
+      tab.setAttribute('aria-controls', slide.id);
+      slide.setAttribute('role', 'tabpanel');
+      slide.setAttribute('aria-labelledby', tab.id);
       tab.addEventListener('click', function () {
-        showSkin(i, true);
+        showSkin(index, true);
+      });
+      tab.addEventListener('keydown', function (event) {
+        const next = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index + tabs.length - 1) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        showSkin(next, true);
+        tabs[next].focus();
       });
     });
 
@@ -196,6 +215,8 @@
       });
     });
   }
+
+  if (!downloads.length) return;
 
   function pickAsset(assets, platform) {
     if (!Array.isArray(assets)) return null;

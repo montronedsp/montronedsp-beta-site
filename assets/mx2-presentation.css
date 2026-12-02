@@ -15,7 +15,7 @@ html[data-product="martello"] #hero-panel-martello .hero-punchline { font: 400 1
 #hero-panel-martello .mx2-hero-choices .hero-offer-note { margin: 0; font-size: 13px; }
 #hero-panel-martello .btn, .mx2-editorial .mx2-text-link { transition: color .15s, background-color .15s, border-color .15s; }
 #hero-panel-martello .mx2-hero-choices .btn { min-height: 46px; border: 1px solid #a85a66; border-radius: 2px; background: #1a0e12; box-shadow: none; text-shadow: none; color: #ead8dc; }
-#hero-panel-martello .mx2-hero-choices .btn-primary { background: #e0334f; color: #fff; border-color: #e0334f; }
+#hero-panel-martello .mx2-hero-choices .btn-primary { background: #d9324d; color: #fff; border-color: #d9324d; }
 #hero-panel-martello .mx2-hero-choices .btn:hover { background: #4a1f28; color: #fff; }
 #hero-panel-martello .mx2-hero-photo { grid-column: 1 / -1; margin: 0; }
 #hero-panel-martello .mx2-hero-photo img { display: block; width: 100%; height: auto; border: 1px solid #5a3038; border-radius: 2px; box-shadow: none; }
@@ -105,8 +105,8 @@ html[data-product="martello"] #hero-panel-martello h1:has(.hero-logo) { max-widt
 html[data-product="martello"] #hero-panel-martello a.btn.btn-primary.gumroad-button,
 html[data-product="martello"] #hero-panel-martello a.btn.btn-primary.gumroad-button:link,
 html[data-product="martello"] #hero-panel-martello a.btn.btn-primary.gumroad-button:visited {
- border: 1px solid #e0334f !important; border-radius: 2px !important;
- background: #e0334f !important; background-image: none !important;
+ border: 1px solid #d9324d !important; border-radius: 2px !important;
+ background: #d9324d !important; background-image: none !important;
  color: #fff !important; -webkit-text-fill-color: #fff !important;
  box-shadow: none !important;
 }
@@ -127,7 +127,7 @@ html[data-product="martello"] #hero-panel-martello a.btn.btn-primary.gumroad-but
 .mx2-editorial .mx2-support-panel p, .mx2-editorial .mx2-support-intro p { font-size: 16px; margin: 0 0 16px; }
 .mx2-editorial .mx2-acquire .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .mx2-editorial .mx2-acquire .hero-actions .btn { flex: 1 1 180px; min-height: 46px; border-radius: 2px; padding: 12px 16px; box-shadow: none; font-size: 14px; white-space: normal; }
-.mx2-editorial .mx2-acquire .hero-actions .btn-primary { background: #e0334f; color: #fff; border: 1px solid #e0334f; }
+.mx2-editorial .mx2-acquire .hero-actions .btn-primary { background: #d9324d; color: #fff; border: 1px solid #d9324d; }
 .mx2-editorial .mx2-acquire .hero-actions .btn-disabled { opacity: .45; }
 .mx2-editorial .mx2-acquire .mx2-license-accept { margin-top: 20px; line-height: 1.6; font-size: 14px; }
 .mx2-editorial .mx2-acquire .hero-download-checksum { font-size: 12px; margin: 15px 0 0; }
@@ -229,7 +229,7 @@ html[data-product="martello"] #mx2-acquire a.btn:visited {
  background-image:none !important;box-shadow:none !important;color:#ead8dc !important;
  -webkit-text-fill-color:#ead8dc !important;text-shadow:none !important;
 }
-html[data-product="martello"] #mx2-acquire a.btn.btn-primary { background:#e0334f !important;border-color:#e0334f !important;color:#fff !important;-webkit-text-fill-color:#fff !important; }
+html[data-product="martello"] #mx2-acquire a.btn.btn-primary { background:#d9324d !important;border-color:#d9324d !important;color:#fff !important;-webkit-text-fill-color:#fff !important; }
 html[data-product="martello"] #mx2-acquire a.btn:hover { background:#4a1f28 !important; }
 html[data-product="martello"] #mx2-acquire a.btn.btn-primary:hover { background:#f0556d !important; }
 .mx2-editorial .mx2-workflow-tips { display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:24px; }
