@@ -38,7 +38,22 @@ for attempt in $(seq 1 "$ATTEMPTS"); do
       grep -F -q '<title>' "${tmp}/index.html"
       grep -F -q 'MontroneDSP' "${tmp}/about.html"
 
-      echo "Live site is serving this commit."
+      repo_root="$(cd "$(dirname "$0")/.." && pwd)"
+      routes="$(cd "$repo_root" && node --input-type=module -e '
+        import { pages } from "./site-src/routes.mjs";
+        for (const { product, paths } of pages) {
+          if (product) for (const path of Object.values(paths)) console.log(path);
+        }
+      ')"
+      while IFS= read -r route; do
+        fetch "${SITE}${route}" "${tmp}/product.html"
+        grep -Fq "<link rel=\"canonical\" href=\"${SITE}${route}\">" "${tmp}/product.html"
+      done <<< "$routes"
+      for route in /products.html /it/products.html /robots.txt /sitemap.xml; do
+        fetch "${SITE}${route}" "${tmp}/response"
+      done
+
+      echo "Live site is serving this commit and all ten canonical product versions."
       exit 0
     fi
     echo "Attempt ${attempt}/${ATTEMPTS}: deploy-sha.txt is ${live:-empty}, expected ${EXPECTED}"
