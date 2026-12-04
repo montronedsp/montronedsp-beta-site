@@ -363,10 +363,6 @@ function renderSource(document, page, lang) {
   const site = first(document, byClass('site'));
   const main = first(document, byTag('main'));
   insert(site, sharedHeader, children(site).indexOf(main));
-  if (product?.key === 'laya') {
-    const brand = first(site, byClass('home-brand'));
-    set(first(brand, byTag('img')), 'src', '/assets/branding/laya-montronedsp-header-after.svg');
-  }
   if (product) {
     let presentation = presentations[product.key];
     if (product.key === 'swara' && lang === 'it') {
@@ -453,6 +449,10 @@ for (const page of pages) {
       await read(lang === 'it' && page.italianSource ? page.italianSource : page.source);
     const document = parse(source);
     if (page.product || page.source === 'products.html') renderSource(document, page, lang);
+    if (page.source === 'index.html' || page.product?.key === 'laya') {
+      const brand = first(document, byClass('home-brand'));
+      set(first(brand, byTag('img')), 'src', '/assets/branding/laya-montronedsp-header-after.svg');
+    }
     preserveAuthoredBehavior(document, page, lang);
     set(first(document, byTag('html')), 'lang', lang);
     localize(document, lang);
