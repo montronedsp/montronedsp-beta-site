@@ -795,7 +795,7 @@
       "workflowBody": "Usa le viste grafiche Main e Advanced oppure passa alla riga di comando integrata. Scegli una modalità, genera e varia i pattern e controlla il mixer nello stesso strumento.",
       "workflowAside": "Segui la DAW con host sync e divisione del clock, oppure usa tempo e swing interni. MIDI OUT e SEQ ONLY permettono a Laya di pilotare strumenti e drum rack esterni.",
       "workflowCaption": "Editor Advanced e console integrata.",
-      "chapter6": "06 / LAYA",
+      "chapter6": "06 / MAX FOR LIVE",
       "availabilityTitle": "Un ritmo da esplorare.",
       "availabilityBody": "Laya è uno strumento VST3 per batteria e percussioni, controllato via MIDI in un host compatibile. Attualmente è in sviluppo.",
       "joinBody": "Accogliamo generatori originali basati su regole musicali, probabilità, macchine a stati e trasformazioni dei pattern. Raccontaci come funziona la tua idea.",
@@ -824,7 +824,18 @@
       "photoPerformanceLocks": "Sezione di randomizzazione con i blocchi di cassa e charleston chiuso attivi",
       "locksCaption": "Blocchi attivi sulle voci selezionate",
       "photoMidiTransport": "Trasporto con Seq Only, Host Sync, divisione a quarti e uscita MIDI attivi",
-      "clockCaption": "Sincronizzazione con l’host, divisione del clock e routing MIDI"
+      "clockCaption": "Sincronizzazione con l’host, divisione del clock e routing MIDI",
+      "chapter7": "07 / LAYA",
+      "m4lTitle": "Ritmi generativi, dentro Live.",
+      "m4lBody": "Genera e muta i pattern direttamente nella vista Dispositivo di Live. Segui il trasporto di Live con Host Sync e assegna a ogni corsia la nota MIDI usata dallo strumento percussivo successivo.",
+      "m4lOverviewAlt": "LAYA Sequencer in Ableton Live con sei corsie Techno, controlli del pattern, attività in tempo reale e mappatura MIDI",
+      "m4lGeneratorAlt": "Generatore Techno con sei voci selezionate, Host Sync attivo e controlli del pattern",
+      "m4lMidiAlt": "Sei corsie ritmiche attive accanto alle assegnazioni di note MIDI, mute, solo e blocchi",
+      "m4lCaption": "LAYA Sequencer nella vista Dispositivo di Ableton Live.",
+      "m4lTechno": "Techno / Sei voci sincronizzate con Live",
+      "m4lDnb": "DNB / Sei voci sincronizzate con Live",
+      "m4lPreviewAlt": "Fotogramma dell’anteprima di attività di LAYA Sequencer",
+      "m4lStatus": "Anteprima di sviluppo per Windows. Il dispositivo Max for Live genera MIDI per un altro strumento. LAYA VST3 include il motore di sintesi percussiva."
     },
     "seneca": {
       "punchline": "Kick Rumble Generator",
