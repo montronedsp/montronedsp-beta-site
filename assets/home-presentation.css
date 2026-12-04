@@ -7,7 +7,8 @@ html.home-page {
   --font-display: "Montrone Sans Condensed", sans-serif;
   scroll-behavior: smooth;
 }
-.home-page body, .home-page .site, .home-page .home-main { background: #101312; color: #e9e9e2; }
+.home-page body, .home-page .site { background: #101312; color: #e9e9e2; }
+.home-page .home-main { background: #000; color: #e9e9e2; }
 .home-page .container { width: min(1200px, calc(100% - 64px)); }
 .home-page .site::before, .home-page .site::after { display: none; }
 .home-page .home-main a { color: inherit; text-decoration: none; }
