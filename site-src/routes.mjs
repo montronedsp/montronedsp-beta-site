@@ -61,16 +61,17 @@ export const products = [
   {
     key: 'laya', slug: 'laya', name: 'LAYA', status: 'development', theme: '#000000',
     terms: { en: 'Generative drum machine & sequencer', it: 'Drum machine generativa e sequencer' },
-    sheet: '/assets/laya-presentation.css?v=1',
+    sheet: '/assets/laya-presentation.css?v=2',
+    screenshot: '/assets/screenshots/laya/editorial/windows/hero-main-1600.webp',
     formats: ['VST3'],
     playlist: 'https://soundcloud.com/montronedsp/sets/laya-generative-drums',
     captures: ['main', 'voices', 'map', 'macros', 'performance', 'effects', 'workflow'],
     en: productCopy('LAYA — Generative Drum Machine & Sequencer',
       'An instrument in development with six drum voices, four pattern generator families and hands-on performance controls. Explore the sequencer and hear the previews.',
-      'LAYA wordmark in phosphor green on black'),
+      'LAYA instrument interface with six voices and a Techno step matrix in phosphor green'),
     it: productCopy('LAYA — Drum machine generativa e sequencer',
       'Strumento in sviluppo con sei voci di batteria, quattro famiglie di generatori di pattern e controlli per la performance. Esplora il sequencer e ascolta le anteprime.',
-      'Marchio LAYA in verde fosforo su fondo nero'),
+      'Interfaccia di LAYA in verde fosforo con sei voci e matrice Techno'),
   },
   {
     key: 'membrana', slug: 'membrana', name: 'Membrana', status: 'early-access', theme: '#0a0812',
@@ -121,6 +122,6 @@ for (const product of products) {
   pages.push({
     product,
     paths: { en: '/products/' + product.slug + '/', it: '/it/products/' + product.slug + '/' },
-    en: product.en, it: product.it, lastmod: '2026-12-02',
+    en: product.en, it: product.it, lastmod: product.key === 'laya' ? '2026-12-04' : '2026-12-02',
   });
 }
