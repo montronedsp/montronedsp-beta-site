@@ -139,6 +139,33 @@ async function navigateSelector(page, viewport, product) {
 }
 
 try {
+  // Compare the shared chrome on the built homepage and LAYA, not source CSS guesses.
+  for (const [label, viewport] of viewports) {
+    const context = await newContext({ viewport });
+    const page = await context.newPage();
+    const snapshot = () => page.evaluate(() => {
+      const fields = {
+        '.social-section': ['backgroundColor', 'borderTopColor', 'borderTopWidth', 'boxShadow', 'paddingTop', 'paddingBottom'],
+        '.social-title': ['color', 'fontFamily', 'fontSize', 'fontWeight', 'letterSpacing'],
+        '.social-link': ['backgroundColor', 'backgroundImage', 'borderTopColor', 'borderTopWidth', 'borderRadius', 'boxShadow', 'width', 'height'],
+        '.social-icon': ['width', 'height', 'filter'],
+        '.site-footer': ['backgroundColor', 'borderTopColor', 'borderTopWidth', 'boxShadow', 'paddingTop', 'paddingBottom', 'marginTop'],
+        '.footer-copy': ['color', 'fontFamily', 'fontSize', 'fontWeight'],
+        '.footer-inner': ['flexDirection', 'gap', 'alignItems', 'justifyContent'],
+      };
+      return Object.fromEntries(Object.entries(fields).map(([selector, properties]) => {
+        const style = getComputedStyle(document.querySelector(selector));
+        return [selector, Object.fromEntries(properties.map(property => [property, style[property]]))];
+      }));
+    });
+    for (const lang of ['en', 'it']) {
+      await page.goto(base + productPath(find('laya'), lang));
+      const reference = await snapshot();
+      await page.goto(base + (lang === 'it' ? '/it/' : '/'));
+      assert.deepEqual(await snapshot(), reference, 'Homepage/LAYA chrome mismatch: ' + label + ' ' + lang);
+    }
+    await context.close();
+  }
   let directCount = 0;
   for (const [label, viewport] of viewports) {
     for (const js of [true, false]) {
