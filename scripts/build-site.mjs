@@ -363,6 +363,10 @@ function renderSource(document, page, lang) {
   const site = first(document, byClass('site'));
   const main = first(document, byTag('main'));
   insert(site, sharedHeader, children(site).indexOf(main));
+  if (product?.key === 'laya') {
+    const brand = first(site, byClass('home-brand'));
+    set(first(brand, byTag('img')), 'src', '/assets/branding/laya-montronedsp-header-after.svg');
+  }
   if (product) {
     let presentation = presentations[product.key];
     if (product.key === 'swara' && lang === 'it') {
