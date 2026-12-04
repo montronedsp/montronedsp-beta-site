@@ -38,14 +38,8 @@ html[data-product="laya"] #hero-panel-laya .hero-punchline { font: 400 18px/1.55
 .laya-editorial .swara-detail-pair { align-items: stretch; }
 .laya-editorial .swara-detail-pair > div { display: flex; flex-direction: column; min-width: 0; }
 .laya-editorial .swara-detail-pair .swara-photo { margin-top: 28px; }
-.laya-editorial .swara-detail-pair p { flex: 1; font-size: 16px; }
+.laya-editorial .swara-detail-pair p { font-size: 16px; }
 .laya-editorial .swara-chapter .laya-aside { border-left: 1px solid #1a6633; padding-left: 18px; margin-top: 28px; max-width: 76ch; font-size: 16px; }
-.laya-capture-slot { width: 100%; min-height: 210px; aspect-ratio: 920 / 520; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; position: relative; border: 1px solid #1a6633; background: #050805; padding: 56px 24px; text-align: center; }
-.laya-capture-slot::before { content: ''; position: absolute; inset: 12px; border: 1px solid #143322; pointer-events: none; }
-.laya-capture-slot strong { color: #33ff66; font: 500 clamp(15px, 2.2vw, 26px)/1.4 var(--font-mono); max-width: 90%; }
-.laya-capture-label, .laya-capture-status { color: #91ba9b; font: 400 10px/1.6 var(--font-mono); letter-spacing: .08em; }
-.laya-capture-label { position: absolute; top: 26px; left: 28px; }
-.laya-capture-status { position: absolute; bottom: 25px; }
 .laya-editorial .laya-availability { margin-bottom: 32px; }
 .laya-editorial .laya-availability .laya-price { font-size: 44px; color: #33ff66; }
 .laya-editorial .swara-text-link { color: #33ff66; border-color: #1a6633; margin-top: 18px; }
@@ -59,7 +53,28 @@ html[data-product="laya"] :focus-visible { outline: 2px solid #55ff88; outline-o
 @media (max-width: 700px) {
   #hero-panel-laya .container, .laya-editorial > .container { width: calc(100% - 32px); }
   html[data-product="laya"] #hero-panel-laya .hero-punchline { font-size: 16px; }
-  .laya-capture-slot { min-height: 210px; gap: 14px; padding: 56px 20px; }
-  .laya-capture-label { top: 24px; left: 24px; font-size: 9px; }
-  .laya-capture-status { bottom: 24px; font-size: 9px; }
+}
+#hero-panel-laya .laya-photo-img, .laya-editorial .laya-photo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #143322;
+  background: #070d09;
+}
+.laya-photo-pair, .laya-generator-pair, .laya-workflow-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.laya-photo-detail { min-width: 0; }
+.laya-photo-caption { display: block; margin-top: 8px; color: #91ba9b; font-size: 13px; }
+.laya-editorial .laya-synthesis-photo { max-width: 406px; margin-inline: auto; }
+.laya-editorial .laya-locks-photo, .laya-editorial .laya-clock-photo { margin-top: 24px; }
+.laya-editorial .laya-workflow-photos { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+@media (max-width: 700px) {
+  .laya-photo-pair, .laya-editorial .laya-workflow-photos { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .laya-generator-pair { grid-template-columns: minmax(0, 1fr); }
 }
