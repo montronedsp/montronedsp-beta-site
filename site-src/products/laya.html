@@ -89,8 +89,46 @@
         <figure class="swara-photo laya-clock-photo"><img class="laya-photo-img" src="assets/screenshots/laya/editorial/windows/midi-transport-1600.webp" srcset="assets/screenshots/laya/editorial/windows/midi-transport-800.webp 800w, assets/screenshots/laya/editorial/windows/midi-transport-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1264px) calc(100vw - 64px), 1200px" width="1600" height="76" alt="Transport with Seq Only, Host Sync, quarter-note clock division and MIDI Out enabled" data-i18n-alt="home.laya.photoMidiTransport" loading="lazy" decoding="async" /><figcaption><span data-i18n="home.laya.clockCaption">Host sync, clock division and MIDI routing</span></figcaption></figure>
         <p class="laya-aside" data-i18n="home.laya.workflowAside">Follow the DAW with host sync and clock division, or use the internal tempo and swing. MIDI OUT and SEQ ONLY let Laya drive external instruments and drum racks.</p>
       </section>
+      <section class="swara-chapter container" id="laya-max-for-live" aria-labelledby="laya-m4l-title">
+        <header class="swara-chapter-heading">
+          <span class="swara-chapter-number" data-i18n="home.laya.chapter6">06 / MAX FOR LIVE</span>
+          <div>
+            <h2 id="laya-m4l-title" data-i18n="home.laya.m4lTitle">Generative rhythm, inside Live.</h2>
+            <p data-i18n="home.laya.m4lBody">Generate and mutate patterns directly in Live’s Device View. Follow the Live transport with Host Sync, and map each lane to the MIDI note used by the drum instrument that follows.</p>
+          </div>
+        </header>
+        <figure class="swara-photo laya-m4l-device">
+          <div class="laya-m4l-overview">
+            <img class="laya-photo-img" src="/assets/screenshots/laya/max-for-live/windows/device-overview-800.webp" srcset="/assets/screenshots/laya/max-for-live/windows/device-overview-800.webp 800w, /assets/screenshots/laya/max-for-live/windows/device-overview-1600.webp 1600w" sizes="(max-width: 700px) calc(100vw - 32px), 900px" width="1600" height="335" alt="LAYA Sequencer in Ableton Live with six Techno lanes, pattern controls, live activity and MIDI mapping" data-i18n-alt="home.laya.m4lOverviewAlt" loading="lazy" decoding="async" />
+          </div>
+          <div class="laya-m4l-parts">
+            <img class="laya-photo-img" src="/assets/screenshots/laya/max-for-live/windows/generator-detail-800.webp" srcset="/assets/screenshots/laya/max-for-live/windows/generator-detail-800.webp 800w" sizes="(max-width: 700px) calc(100vw - 32px), 900px" width="800" height="280" alt="Techno generator with six voices selected, Host Sync active and pattern controls" data-i18n-alt="home.laya.m4lGeneratorAlt" loading="lazy" decoding="async" />
+            <img class="laya-photo-img" src="/assets/screenshots/laya/max-for-live/windows/midi-detail-800.webp" srcset="/assets/screenshots/laya/max-for-live/windows/midi-detail-800.webp 800w" sizes="(max-width: 700px) calc(100vw - 32px), 900px" width="800" height="280" alt="Six active rhythm lanes beside their MIDI note assignments, mutes, solos and locks" data-i18n-alt="home.laya.m4lMidiAlt" loading="lazy" decoding="async" />
+          </div>
+          <figcaption data-i18n="home.laya.m4lCaption">LAYA Sequencer in Ableton Live’s Device View.</figcaption>
+        </figure>
+        <div class="laya-photo-pair laya-m4l-previews">
+          <figure class="swara-photo">
+            <video controls playsinline preload="none" width="966" height="314" poster="/assets/screenshots/laya/max-for-live/windows/techno-poster-800.webp" aria-label="Techno / Six voices in Host Sync" data-i18n-aria="home.laya.m4lTechno">
+              <source src="/assets/screenshots/laya/max-for-live/windows/techno-activity.mp4" type="video/mp4" />
+              <source src="/assets/screenshots/laya/max-for-live/windows/techno-activity.webm" type="video/webm" />
+              <img src="/assets/screenshots/laya/max-for-live/windows/techno-poster-800.webp" width="800" height="260" alt="Still frame of the LAYA Sequencer activity preview" data-i18n-alt="home.laya.m4lPreviewAlt" />
+            </video>
+            <figcaption data-i18n="home.laya.m4lTechno">Techno / Six voices in Host Sync</figcaption>
+          </figure>
+          <figure class="swara-photo">
+            <video controls playsinline preload="none" width="966" height="314" poster="/assets/screenshots/laya/max-for-live/windows/dnb-poster-800.webp" aria-label="DNB / Six voices in Host Sync" data-i18n-aria="home.laya.m4lDnb">
+              <source src="/assets/screenshots/laya/max-for-live/windows/dnb-activity.mp4" type="video/mp4" />
+              <source src="/assets/screenshots/laya/max-for-live/windows/dnb-activity.webm" type="video/webm" />
+              <img src="/assets/screenshots/laya/max-for-live/windows/dnb-poster-800.webp" width="800" height="260" alt="Still frame of the LAYA Sequencer activity preview" data-i18n-alt="home.laya.m4lPreviewAlt" />
+            </video>
+            <figcaption data-i18n="home.laya.m4lDnb">DNB / Six voices in Host Sync</figcaption>
+          </figure>
+        </div>
+        <p class="laya-aside" data-i18n="home.laya.m4lStatus">Windows development preview. The Max for Live device generates MIDI for another instrument. The LAYA VST3 includes the percussion synthesis engine.</p>
+      </section>
       <section class="swara-chapter container" aria-labelledby="laya-availability-title">
-        <header class="swara-chapter-heading"><span class="swara-chapter-number" data-i18n="home.laya.chapter6">06 / LAYA</span><div><h2 id="laya-availability-title" data-i18n="home.laya.availabilityTitle">Rhythm, ready to explore.</h2><p data-i18n="home.laya.availabilityBody">Laya is a MIDI-triggered VST3 drum and percussion instrument for a compatible host. It is currently in development.</p></div></header>
+        <header class="swara-chapter-heading"><span class="swara-chapter-number" data-i18n="home.laya.chapter7">07 / LAYA</span><div><h2 id="laya-availability-title" data-i18n="home.laya.availabilityTitle">Rhythm, ready to explore.</h2><p data-i18n="home.laya.availabilityBody">Laya is a MIDI-triggered VST3 drum and percussion instrument for a compatible host. It is currently in development.</p></div></header>
         <div class="laya-availability"><div><p class="laya-price" data-i18n="home.laya.price">€19,90</p><p class="laya-status" data-i18n="home.laya.statusNote">In development · Release details to follow</p><a class="swara-text-link" href="contact.html" data-i18n="home.laya.notify">Ask about Laya</a></div></div>
       </section>
     </div>

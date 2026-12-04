@@ -61,7 +61,7 @@ export const products = [
   {
     key: 'laya', slug: 'laya', name: 'LAYA', status: 'development', theme: '#000000',
     terms: { en: 'Generative drum machine & sequencer', it: 'Drum machine generativa e sequencer' },
-    sheet: '/assets/laya-presentation.css?v=2',
+    sheet: '/assets/laya-presentation.css?v=3',
     screenshot: '/assets/screenshots/laya/editorial/windows/hero-main-1600.webp',
     formats: ['VST3'],
     playlist: 'https://soundcloud.com/montronedsp/sets/laya-generative-drums',
