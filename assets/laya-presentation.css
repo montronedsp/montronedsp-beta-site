@@ -78,3 +78,20 @@ html[data-product="laya"] :focus-visible { outline: 2px solid #55ff88; outline-o
 @media (max-width: 520px) {
   .laya-generator-pair { grid-template-columns: minmax(0, 1fr); }
 }
+
+.laya-editorial .laya-m4l-device { max-width: 900px; margin-inline: auto; }
+.laya-m4l-parts { display: none; }
+.laya-m4l-previews { margin-top: 24px; }
+.laya-editorial .laya-m4l-previews .swara-photo { margin: 0; min-width: 0; }
+.laya-m4l-previews video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #143322;
+  background: #070d09;
+}
+@media (max-width: 700px) {
+  .laya-m4l-overview { display: none; }
+  .laya-m4l-parts { display: grid; gap: 8px; }
+  .laya-m4l-previews { grid-template-columns: minmax(0, 1fr); }
+}

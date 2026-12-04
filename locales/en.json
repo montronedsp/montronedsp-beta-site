@@ -795,7 +795,7 @@
       "workflowBody": "Use the Main and Advanced graphical views, or switch to the built-in command-line view. Set a sequencer mode, generate and mutate patterns, and control the mixer from the same instrument.",
       "workflowAside": "Follow the DAW with host sync and clock division, or use the internal tempo and swing. MIDI OUT and SEQ ONLY let Laya drive external instruments and drum racks.",
       "workflowCaption": "Advanced editor and built-in console.",
-      "chapter6": "06 / LAYA",
+      "chapter6": "06 / MAX FOR LIVE",
       "availabilityTitle": "Rhythm, ready to explore.",
       "availabilityBody": "Laya is a MIDI-triggered VST3 drum and percussion instrument for a compatible host. It is currently in development.",
       "joinBody": "We welcome original rule-based generators: musical rules, probability, state machines and pattern transformations. Tell us how your idea works.",
@@ -824,7 +824,18 @@
       "photoPerformanceLocks": "Randomization strip with the Kick and CH locks engaged",
       "locksCaption": "Selected voice locks",
       "photoMidiTransport": "Transport with Seq Only, Host Sync, quarter-note clock division and MIDI Out enabled",
-      "clockCaption": "Host sync, clock division and MIDI routing"
+      "clockCaption": "Host sync, clock division and MIDI routing",
+      "chapter7": "07 / LAYA",
+      "m4lTitle": "Generative rhythm, inside Live.",
+      "m4lBody": "Generate and mutate patterns directly in Live’s Device View. Follow the Live transport with Host Sync, and map each lane to the MIDI note used by the drum instrument that follows.",
+      "m4lOverviewAlt": "LAYA Sequencer in Ableton Live with six Techno lanes, pattern controls, live activity and MIDI mapping",
+      "m4lGeneratorAlt": "Techno generator with six voices selected, Host Sync active and pattern controls",
+      "m4lMidiAlt": "Six active rhythm lanes beside their MIDI note assignments, mutes, solos and locks",
+      "m4lCaption": "LAYA Sequencer in Ableton Live’s Device View.",
+      "m4lTechno": "Techno / Six voices in Host Sync",
+      "m4lDnb": "DNB / Six voices in Host Sync",
+      "m4lPreviewAlt": "Still frame of the LAYA Sequencer activity preview",
+      "m4lStatus": "Windows development preview. The Max for Live device generates MIDI for another instrument. The LAYA VST3 includes the percussion synthesis engine."
     },
     "seneca": {
       "punchline": "Kick Rumble Generator",
