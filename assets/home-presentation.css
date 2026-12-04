@@ -193,3 +193,11 @@ html.home-page {
   font-size: clamp(1.75rem, 4vw, 3.75rem);
   line-height: 1;
 }
+
+/* Quasimodo uses the available editorial column, independently of Tux. */
+.home-page .home-visual-game .home-quasimodo { width: 100%; max-width: 420px; min-width: 0; }
+.home-page .home-visual-game .home-quasimodo img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) {
+  .home-page .home-visual-game .home-open-source-identity { flex-direction: column; }
+  .home-page .home-visual-game .home-quasimodo { flex: 0 0 auto; }
+}
