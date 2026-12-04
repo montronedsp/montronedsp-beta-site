@@ -124,6 +124,11 @@ html.home-page {
 .home-page .home-open-source-identity { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
 .home-page .home-tux { margin: 0; max-width: 190px; }
 .home-page .home-tux img { display: block; width: 128px; height: auto; }
+/* White silhouette outline on the Linux Tux only; preserve its responsive size. */
+.home-page .home-open-source .home-tux img {
+  filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff)
+          drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+}
 .home-page .home-tux figcaption { margin-top: 16px; color: #a5aca5; font: 400 10px/1.6 var(--font-body); max-width: 23ch; }
 .home-page .home-tux figcaption a { color: inherit; }
 .home-page .home-tux figcaption a:hover { text-decoration: underline; text-underline-offset: 3px; }
