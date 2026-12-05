@@ -449,7 +449,7 @@ for (const page of pages) {
       await read(lang === 'it' && page.italianSource ? page.italianSource : page.source);
     const document = parse(source);
     if (page.product || page.source === 'products.html') renderSource(document, page, lang);
-    if (page.source === 'index.html' || page.product?.key === 'laya') {
+    if (page.source === 'index.html' || ['laya', 'swara'].includes(page.product?.key)) {
       const brand = first(document, byClass('home-brand'));
       set(first(brand, byTag('img')), 'src', '/assets/branding/laya-montronedsp-header-after.svg');
     }
