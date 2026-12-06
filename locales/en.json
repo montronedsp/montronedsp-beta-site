@@ -1236,6 +1236,14 @@
     "buy": "Buy MX2 — €29.90"
   },
   "landing": {
+    "tourLabel": "LISTEN / INSTRUMENT TOUR",
+    "tourTitle": "Hear what inspires your next track.",
+    "tourBody": "Explore the MontroneDSP sound through our Instrument Tour. Listen for the textures, rhythms and atmosphere that fit your music, then find the instrument behind your next idea.",
+    "tourStore": "Shop instruments & effects",
+    "tourBrowse": "Explore the collection",
+    "tourPlaylist": "Instrument Tour",
+    "tourPlayerTitle": "MontroneDSP Instrument Tour — SoundCloud playlist",
+    "tourOpen": "Listen on SoundCloud",
     "tuxAlt": "Tux, the Linux penguin",
     "tuxCredit": "Tux by Larry Ewing, created with The GIMP.",
     "linuxLink": "Linux for Musicians",
