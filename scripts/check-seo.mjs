@@ -127,6 +127,20 @@ for (const [path, { page, lang }] of inventory) {
     if (lang === 'it') check(!html.includes('Open playlist on SoundCloud') && !html.includes('In development'),
       path + ' stale English product copy');
   }
+  if (page.source === 'index.html') {
+    const tour = nodes.find(node => get(node, 'id') === 'instrument-tour');
+    check(Boolean(tour), path + ' missing Instrument Tour');
+    if (tour) {
+      const items = [...walk(tour)];
+      const player = items.find(node => node.tagName === 'iframe');
+      check(Boolean(player && get(player, 'loading') === 'lazy' && get(player, 'title') &&
+        get(player, 'src')?.startsWith('https://w.soundcloud.com/player/') &&
+        new URL(get(player, 'src')).searchParams.get('url') === 'https://soundcloud.com/montronedsp/sets/instruments-tour' &&
+        new URL(get(player, 'src')).searchParams.get('auto_play') === 'false'), path + ' Instrument Tour player mismatch');
+      check(items.some(node => get(node, 'href') === 'https://store.montronedsp.com/'), path + ' missing Instrument Tour store CTA');
+      check(items.some(node => get(node, 'href') === 'https://soundcloud.com/montronedsp/sets/instruments-tour'), path + ' missing playlist fallback');
+    }
+  }
   if (page.source === 'products.html') {
     check(tag('h1').length === 1 && iframe.length === 0 && !html.includes('data-hero-panel='), path + ' not an independent catalogue');
     const main = tag('main')[0];
