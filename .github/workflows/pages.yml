@@ -29,6 +29,29 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Verify the published SWARA XT 1.4.1 Linux installer
+        if: github.event.pull_request.head.ref == 'update/swara-xt-1.4.1-release'
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof="$(mktemp -d "$RUNNER_TEMP/swara-live-install.XXXXXXXX")"
+          export HOME="$proof/home"
+          mkdir "$HOME"
+          installer=https://raw.githubusercontent.com/montronedsp/SWARAXT/main/scripts/install-linux.sh
+          curl -fsSL --proto '=https' --tlsv1.2 "$installer" -o "$proof/installer.sh"
+          printf '%s  %s\n' 20ba597ecc498d4a18dfa1dff91b392caaf88c1ab406c67bd10806116cc7548c "$proof/installer.sh" | sha256sum --check
+          curl -fsSL https://raw.githubusercontent.com/montronedsp/SWARAXT/main/scripts/install-linux.sh | bash | tee "$proof/install.log"
+          grep -Fxq 'SWARA XT 1.4.1 installed successfully.' "$proof/install.log"
+          archive="$proof/SwaraXT-Linux-x86_64-v1.4.1.tar.gz"
+          curl -fsSL --proto '=https' --tlsv1.2 --retry 3 -o "$archive" \
+            https://github.com/montronedsp/SWARAXT/releases/download/v1.4.1/SwaraXT-Linux-x86_64-v1.4.1.tar.gz
+          printf '%s  %s\n' c13c53aef8a0b7f2ca88d9367c8372d01868f1a37bada56afccbf5ff2959d0a7 "$archive" | sha256sum --check
+          test -x "$HOME/.local/bin/swara-xt"
+          tar -xOf "$archive" 'Swara XT/Standalone/Swara XT' | cmp -- - "$HOME/.local/bin/swara-xt"
+          tar -xOf "$archive" 'Swara XT/VST3/Swara XT.vst3/Contents/x86_64-linux/Swara XT.so' | \
+            cmp -- - "$HOME/.vst3/Swara XT.vst3/Contents/x86_64-linux/Swara XT.so"
+          test ! -e "$HOME/.swara-xt-install.lock"
+          echo 'Published 1.4.1 live installer and installed binary hashes verified in isolated HOME.'
       - name: Qualify candidate site without deploying
         run: bash scripts/qualify-seo.sh --ci
 
