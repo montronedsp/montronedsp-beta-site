@@ -196,7 +196,8 @@ function application(product, page, lang, canonical, description) {
     offers.push({ '@type': 'Offer', url: product.purchase, price: product.price, priceCurrency: 'EUR' });
   }
   if (product.freeRelease) {
-    offers.push({ '@type': 'Offer', name: lang === 'it' ? 'Versioni gratuite per Windows e Linux' : 'Free Windows and Linux builds',
+    const label = lang === 'it' ? 'Versioni gratuite per Windows e Linux' : 'Free Windows and Linux builds';
+    offers.push({ '@type': 'Offer', name: product.freeVersion ? label + ' ' + product.freeVersion : label,
       url: product.freeRelease, price: 0 });
   }
   return {
