@@ -8,7 +8,7 @@ const productCopy = (title, description, imageAlt) => ({
 
 export const products = [
   {
-    key: 'swara', slug: 'swara-xt', name: 'SWARA XT', freeVersion: '1.4.1', status: 'released', lastmod: '2026-12-08',
+    key: 'swara', slug: 'swara-xt', name: 'SWARA XT', freeVersion: '1.4.2', status: 'released', lastmod: '2026-12-09',
     terms: { en: 'Hybrid monosynth & sequencer', it: 'Sintetizzatore ibrido e sequencer' },
     sheet: '/assets/swara-presentation.css?v=5',
     screenshot: '/assets/screenshots/swara/editorial/windows/hero-jungle-1600.webp',
@@ -17,7 +17,7 @@ export const products = [
     playlist: 'https://soundcloud.com/montronedsp/sets/swara-xt-monophonic',
     listen: 'https://on.soundcloud.com/Ywj2pBpqWmt6nlIiF4',
     manual: { en: '/swara-xt-manual.html' },
-    freeRelease: 'https://github.com/montronedsp/SWARAXT/releases/tag/v1.4.1',
+    freeRelease: 'https://github.com/montronedsp/SWARAXT/releases/tag/v1.4.2',
     code: 'https://github.com/montronedsp/SWARAXT',
     license: 'https://www.gnu.org/licenses/gpl-3.0.html',
     en: productCopy('SWARA XT — Open-Source Hybrid Synthesizer & Sequencer',
