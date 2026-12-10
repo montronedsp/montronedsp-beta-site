@@ -1,0 +1,90 @@
+# Deploy static site via GitHub Actions (Node 24 action runtime).
+# Repo Settings > Pages > Build and deployment > Source must be "GitHub Actions".
+name: Deploy and verify Pages
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  qualify-pr:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Use Node 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Qualify candidate site without deploying
+        run: bash scripts/qualify-seo.sh --ci
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Use Node 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Qualify and prepare Pages artifact
+        run: |
+          set -euo pipefail
+          export SITE_OUTPUT="$RUNNER_TEMP/montronedsp-seo/site/pages"
+          bash scripts/qualify-seo.sh --ci
+          printf '%s\n' "$GITHUB_SHA" > "$SITE_OUTPUT/deploy-sha.txt"
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/montronedsp-seo/site/pages
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 900000
+          error_count: 15
+          reporting_interval: 10000
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Confirm live site serves this commit
+        env:
+          LIVE_SITE_URL: https://www.montronedsp.com
+          EXPECTED_SHA: ${{ github.sha }}
+        run: bash scripts/verify-live-pages.sh

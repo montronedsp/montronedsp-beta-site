@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /deploy-sha.txt
+
+Sitemap: https://www.montronedsp.com/sitemap.xml

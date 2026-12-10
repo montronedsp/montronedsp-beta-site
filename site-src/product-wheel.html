@@ -1,0 +1,50 @@
+<div class="product-wheel" id="product-wheel" aria-hidden="true">
+    <button type="button" class="product-wheel-backdrop" aria-label="Close product switcher" tabindex="-1" data-i18n-aria="wheel.closeAria"></button>
+    <div class="product-wheel-stage" role="dialog" aria-modal="true" aria-label="Switch product" data-i18n-aria="wheel.switchAria">
+      <div class="product-wheel-ring" aria-hidden="true">
+          <svg class="product-wheel-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle class="product-wheel-svg-track" cx="120" cy="120" r="108" />
+            <circle class="product-wheel-svg-glow" cx="120" cy="120" r="92" />
+            <path class="product-wheel-svg-divider" d="M12 120 L228 120" />
+            <path class="product-wheel-svg-divider" d="M120 12 L120 228" />
+          </svg>
+          <div class="product-wheel-wedge product-wheel-wedge--martello" data-wheel-wedge="martello"></div>
+          <div class="product-wheel-wedge product-wheel-wedge--aurashimmer" data-wheel-wedge="aurashimmer"></div>
+          <div class="product-wheel-wedge product-wheel-wedge--swara" data-wheel-wedge="swara"></div>
+          <div class="product-wheel-wedge product-wheel-wedge--laya" data-wheel-wedge="laya" hidden></div>
+          <div class="product-wheel-wedge product-wheel-wedge--membrana" data-wheel-wedge="membrana"></div>
+        </div>
+        <button type="button" class="product-wheel-segment" data-product="martello" data-product-control data-product-surface="wheel" data-wheel-label="Drum Synthesizer">
+          <span class="product-wheel-segment-name">MX2</span>
+          <span class="product-wheel-segment-type" data-i18n="products.martello.short">Drums</span>
+        </button>
+        <button type="button" class="product-wheel-segment" data-product="aurashimmer" data-product-control data-product-surface="wheel" data-wheel-label="Reverb">
+          <span class="product-wheel-segment-name">Aura Shimmer</span>
+          <span class="product-wheel-segment-type" data-i18n="products.aurashimmer.short">Reverb</span>
+        </button>
+        <button type="button" class="product-wheel-segment" data-product="swara" data-product-control data-product-surface="wheel" data-wheel-label="Hybrid Monosynth">
+          <span class="product-wheel-segment-name">Swara XT</span>
+          <span class="product-wheel-segment-type" data-i18n="products.swara.short">Mono</span>
+        </button>
+        <button type="button" class="product-wheel-segment" data-product="laya" data-product-control data-product-surface="wheel" data-wheel-label="Generative Drums" hidden>
+          <span class="product-wheel-segment-name">Laya</span>
+          <span class="product-wheel-segment-type" data-i18n="products.laya.short">Generative Drums</span>
+        </button>
+        <button type="button" class="product-wheel-segment" data-product="membrana" data-product-control data-product-surface="wheel" data-wheel-label="Multimodal Synth">
+          <span class="product-wheel-segment-name">Membrana</span>
+          <span class="product-wheel-segment-type" data-i18n="products.membrana.short">Multimodal</span>
+        </button>
+      <div class="product-wheel-hub" aria-live="polite">
+        <p class="product-wheel-hub-kicker" data-i18n="wheel.selected">Selected</p>
+        <p class="product-wheel-hub-name" data-wheel-hub-name>Swara XT</p>
+        <p class="product-wheel-hub-type" data-wheel-hub-type>Hybrid Monosynth</p>
+      </div>
+      <p class="product-wheel-hint" data-i18n="wheel.hint">Tap a product to switch</p>
+    </div>
+  </div>
+
+  <button type="button" class="product-wheel-trigger" id="product-wheel-trigger" hidden aria-expanded="false" aria-controls="product-wheel" aria-haspopup="dialog" aria-label="Open product switcher" data-i18n-aria="wheel.openAria">
+    <span class="product-wheel-trigger-core" aria-hidden="true"></span>
+    <span class="product-wheel-trigger-name" data-wheel-trigger-name>Swara XT</span>
+    <span class="product-wheel-trigger-hint" data-i18n="wheel.switch">Switch</span>
+  </button>

@@ -1,0 +1,40 @@
+/* Landing page only. Match the actual LAYA product chrome cascade. */
+html.home-page[data-product="site"] .site > :is(.social-section, .site-footer) {
+  --accent-a: 26, 102, 51;
+  --surface: #0a100c;
+  --text: #b8d2be;
+  --muted: #75a380;
+  --muted-strong: #91ba9b;
+  --border: #143322;
+  --border-strong: #1a6633;
+  --focus: #55ff88;
+  background: #000;
+  border-top: 3px solid #1a6633;
+  box-shadow: none;
+  color: #b8d2be;
+}
+/* LAYA retains the shared white button rims and hard shadows. */
+html.home-page[data-product="site"] .site > .social-section .social-link {
+  --n90-rim: #fff;
+}
+html.home-page[data-product="site"] .site > .social-section {
+  position: relative;
+}
+/* LAYA has a black canvas behind the shared 40px footer margin. */
+html.home-page[data-product="site"] .site > .social-section::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  height: 40px;
+  background: #000;
+  pointer-events: none;
+}
+html.home-page[data-product="site"] .site > .site-footer .footer-inner {
+  flex-direction: column;
+  gap: .75rem;
+}
+html.home-page[data-product="site"] .site > :is(.social-section, .site-footer) :focus-visible {
+  outline: 2px solid #55ff88;
+  outline-offset: 4px;
+}
