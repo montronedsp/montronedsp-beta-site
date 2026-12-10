@@ -94,8 +94,8 @@ const page = (source, en, it, options = {}) => ({
 
 export const pages = [
   page('index.html',
-    copy('TECHNO BUNDLE 2027 — Instruments & Effects | MontroneDSP', 'The architecture of techno. Discover the 2027 collection and explore the independent instruments, effects and research of MontroneDSP.'),
-    copy('TECHNO BUNDLE 2027 — Strumenti ed effetti | MontroneDSP', 'L’architettura della techno. Scopri la collezione del 2027 ed esplora gli strumenti, gli effetti e la ricerca indipendente di MontroneDSP.'),
+    copy('POST TECHNO BUNDLE 2027 — Instruments & Effects | MontroneDSP', 'The architecture of techno. Discover the 2027 collection and explore the independent instruments, effects and research of MontroneDSP.'),
+    copy('POST TECHNO BUNDLE 2027 — Strumenti ed effetti | MontroneDSP', 'L’architettura della techno. Scopri la collezione del 2027 ed esplora gli strumenti, gli effetti e la ricerca indipendente di MontroneDSP.'),
     { paths: { en: '/', it: '/it/' }, lastmod: '2026-12-10' }),
   page('products.html',
     copy('Audio Instruments & Effects | MontroneDSP', 'Browse five MontroneDSP instruments and effects, from hybrid synthesis and electronic drums to shimmer reverb, generative rhythm and physical modelling.'),

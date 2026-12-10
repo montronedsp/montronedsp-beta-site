@@ -27,8 +27,9 @@
 .signal-edition section[id],.signal-edition article[id] {scroll-margin-top:100px}
 .edition-hero {container-type:inline-size;}
 .edition-masthead { display:grid; grid-template-columns:minmax(0,1fr) max-content; gap:16px; align-items:end; padding-bottom:clamp(16px,2.2cqi,28px); }
+.edition-heading {container-type:inline-size;}
 .home-page .signal-edition .edition-title {
-  color:#e7e8dc; font:700 max(46px,12.5cqi)/.95 "Montrone Sans Condensed",sans-serif;
+  color:#e7e8dc; font:700 11.25cqi/.95 "Montrone Sans Condensed",sans-serif;
   letter-spacing:-.043em; white-space:nowrap;max-width:none;
 }
 .home-page .signal-edition .edition-date {
@@ -97,6 +98,13 @@
 .instrument-copy .edition-meta {color:var(--instrument);}
 .instrument-copy h3 {margin:10px 0 14px;}
 .instrument-copy h3 img {display:block;width:auto;max-width:min(100%,310px);max-height:55px;object-fit:contain;object-position:left;}
+/* The two lockups share LAYA's display box and keep their original aspect ratios. */
+.instrument-copy h3 .instrument-wordmark {
+  width:min(100%, calc(55px * 864 / 220));
+  height:auto;
+  aspect-ratio:864 / 220;
+}
+.instrument-mx2 h3 .instrument-wordmark {filter:brightness(0) invert(1);}
 /* The released LAYA wordmark uses this phosphor treatment on a dark panel. */
 .instrument-laya h3 img {filter:brightness(0) saturate(100%) invert(87%) sepia(68%) saturate(2275%) hue-rotate(69deg) brightness(104%) contrast(104%);}
 .instrument-copy p:not(.edition-meta) {color:var(--muted-paper);max-width:42ch}
@@ -133,7 +141,7 @@
 @media(max-width:480px){.edition-band{padding:20px;}}
 @media(max-width:560px){
   .edition-masthead {align-items:start;gap:6px;padding-bottom:16px;}
-  .home-page .signal-edition .edition-title {font-size:clamp(52px,23cqi,110px);line-height:.90;white-space:normal;}
+  .home-page .signal-edition .edition-title {font-size:17.5cqi;line-height:.90;}
   .edition-title span {display:block;}
   .home-page .signal-edition .edition-date {width:57px;min-width:0;margin:5px 0 0;font-size:10px;line-height:1.2;}
   .home-page .signal-edition .score-caption,.score-control {font-size:9px;letter-spacing:.015em;}
@@ -141,6 +149,7 @@
   .function-list li {grid-template-columns:52px 1fr;}
   .signal-edition .edition-links {gap:8px 16px;}
   .instrument-copy h3 img {max-width:235px;max-height:48px;}
+  .instrument-copy h3 .instrument-wordmark {width:min(100%, calc(48px * 864 / 220));}
   .instrument-index {display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
   .instrument-index a:nth-child(n+3) {border-top:1px solid var(--rule);}
 
