@@ -112,13 +112,12 @@ function tails(mobile) {
   return lines.join('');
 }
 
-export function signalScore({ mobile = false, diamond }) {
+export function signalScore({ mobile = false } = {}) {
   const width = mobile ? 390 : 1260, height = mobile ? 286 : 292;
   const matrix = mobile ? eventPlate(21, 233, 7, 7) : eventPlate(24, 164, 10, 10);
-  const mark = mobile ? 'translate(26 190) scale(.24)' : 'translate(58 74) scale(.42)';
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + ' ' + height + '">' +
     '<rect width="100%" height="100%" fill="' + ink + '"/>' + tails(mobile) + signalPaths(mobile) +
-    relief(mobile) + matrix + '<g transform="' + mark + '"><g transform="translate(-261.43 -175.55)">' + diamond + '</g></g></svg>';
+    relief(mobile) + matrix + '</svg>';
 }
 
 export function resonancePrint() {

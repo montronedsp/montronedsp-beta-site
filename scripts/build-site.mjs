@@ -492,10 +492,8 @@ await cp(join(root, 'assets'), join(dest, 'assets'), {
   recursive: true,
   filter: path => relative(root, path) !== 'assets/downloads',
 });
-const brand = parseFragment(await read('assets/branding/montrone_dsp_logo_header_mono.svg'));
-const diamond = serializeOuter(first(brand, byId('icon-diamond')));
-await emit('/assets/score-wide.svg', signalScore({ diamond }));
-await emit('/assets/score-narrow.svg', signalScore({ mobile: true, diamond }));
+await emit('/assets/score-wide.svg', signalScore());
+await emit('/assets/score-narrow.svg', signalScore({ mobile: true }));
 await emit('/assets/score-resonance.svg', resonancePrint());
 await emit('/assets/score-coda.svg', coda());
 console.log('Generated ' + sitemap.length + ' canonical indexable pages in ' + dest);
