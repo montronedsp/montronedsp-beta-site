@@ -4,15 +4,10 @@
   --muted-paper: #b6bcae;
   --rule: #41483e;
   --phosphor: #a9d494;
-  width: var(--studio-column);
-  margin-inline: auto;
-  background: var(--ink);
   color: var(--paper);
   font-family: "Montrone Sans", sans-serif;
 }
 .signal-edition,.signal-edition * {box-sizing:border-box}
-.signal-edition .edition-wrap { width:100%; margin-inline:auto; }
-.signal-edition > section {padding-inline:var(--studio-inset);}
 .signal-edition h1,.signal-edition h2,.signal-edition h3 { font-family:"Montrone Sans Condensed",sans-serif; margin:0; }
 .home-page .signal-edition h2 { font-size:clamp(42px,5.1vw,86px); font-weight:500; line-height:.97; letter-spacing:-.043em; }
 .home-page .signal-edition h3 { font-weight:500; }
@@ -30,11 +25,11 @@
 .signal-edition a:hover {color:#dcffc2}
 .signal-edition :is(a,button):focus-visible {outline:2px solid #b2e68e;outline-offset:3px;}
 .signal-edition section[id],.signal-edition article[id] {scroll-margin-top:100px}
-.edition-hero { container-type:inline-size; padding-block:clamp(24px, 3.5vw, 48px) clamp(36px, 4.5vw, 64px); }
+.edition-hero {container-type:inline-size;}
 .edition-masthead { display:grid; grid-template-columns:minmax(0,1fr) max-content; gap:16px; align-items:end; padding-bottom:clamp(16px,2.2cqi,28px); }
 .home-page .signal-edition .edition-title {
-  color:#e7e8dc; font:700 clamp(46px,12.5cqi,142px)/.95 "Montrone Sans Condensed",sans-serif;
-  letter-spacing:-.043em; white-space:nowrap;
+  color:#e7e8dc; font:700 max(46px,12.5cqi)/.95 "Montrone Sans Condensed",sans-serif;
+  letter-spacing:-.043em; white-space:nowrap;max-width:none;
 }
 .home-page .signal-edition .edition-date {
   display:grid;gap:3px;min-width:76px;color:var(--phosphor);border-top:2px solid currentColor;padding-top:7px;
@@ -52,7 +47,7 @@
 .score-control[aria-pressed="true"] span {border:0;border-left:7px solid currentColor;border-block:4.5px solid transparent;}
 .score-clock {position:relative;pointer-events:none;}
 .score-clock svg {position:absolute;inset:0;display:block;width:100%;height:100%;}
-.hero-colophon {display:grid;grid-template-columns:1.15fr 1fr;gap:7%;align-items:start;padding-top:clamp(12px,1.8cqi,24px);}
+.home-page .hero-colophon {align-items:start;}
 .home-page .signal-edition .hero-colophon h2 {font-size:clamp(34px,4.35cqi,54px);max-width:22ch;}
 .home-page .signal-edition .hero-terms {font-family:"Montrone Sans Condensed",sans-serif;font-size:clamp(18px,2cqi,23px);color:var(--muted-paper);margin-top:5px;}
 .hero-colophon>div:last-child>p {max-width:43ch;color:var(--muted-paper);}
@@ -64,14 +59,17 @@
 .home-page .signal-edition :is(.hero-colophon,.instrument-copy) .edition-links a:first-child:hover {background:#e8f1db;}
 .home-page .signal-edition .edition-end .edition-links a:first-child {background:#263727;color:#f1f3ea;}
 .home-page .signal-edition .edition-end .edition-links a:first-child:hover {background:#394e37;}
-.edition-band {padding-block:clamp(42px,5.2vw,76px);}
+/* The light and tinted panels borrow the listening panel's inset. The hero,
+   catalogue, studio and research text sit on the original container guides. */
+.edition-band {padding:clamp(24px,4vw,54px);}
+.listening {margin-bottom:78px;}
+
 .split-spread {display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:9%}
 .edition-band .edition-label {margin-bottom:clamp(14px,1.6vw,24px);}
 .edition-band h2+p {margin-top:20px!important;color:var(--muted-paper)}
-.listening {border-block:1px solid var(--rule);background:#121713}
 .listening .tour-player {border-top:3px solid #7d9773; padding-top:9px}
-.tour-player .soundcloud-player {min-height:295px;}
-.tour-player .home-tour-embed {width:100%;height:295px;display:block;border:0;border-radius:0;box-shadow:none;background:#191e19;}
+.tour-player .soundcloud-player {min-height:360px;}
+.tour-player .home-tour-embed {width:100%;height:360px;display:block;border:0;border-radius:0;box-shadow:none;background:#191e19;}
 .home-page .signal-edition .paper {background:#d9ddcd;color:#171c16;--phosphor:#415b3d;--rule:#929a8a;}
 .home-page .signal-edition .paper :is(h2,h3) {color:inherit;}
 .home-page .signal-edition :is(.paper,.edition-end) p {color:#364132;}
@@ -84,20 +82,18 @@
 .instrument-index {display:flex;flex-wrap:wrap;column-gap:clamp(16px,3vw,40px);margin-top:22px;border-block:1px solid var(--rule);}
 .instrument-index a {display:inline-flex;align-items:center;gap:9px;min-height:44px;font:500 14px/1.3 "Montrone Sans",sans-serif;}
 .instrument-index a::after {content:"↓" / "";color:var(--phosphor);}
-.instrument-spreads {margin-top:clamp(24px,3vw,40px);display:grid;grid-template-columns:1.09fr 1fr;column-gap:4%;row-gap:clamp(36px,4.5vw,64px);}
+.instrument-spreads {margin-top:45px;}
 .instrument {--instrument:#a9b48c;min-width:0;}
-.instrument-photo {display:block;position:relative;background:#1a2017;border-top:2px solid var(--instrument);padding:clamp(12px,1.5vw,22px);}
-.instrument-photo img {width:100%;height:100%;object-fit:contain;display:block;}
-.instrument-swara,.instrument-aura {grid-column:1/-1;display:grid;grid-template-columns:1.45fr 1fr;gap:6%;align-items:center;}
-.instrument-swara .instrument-photo,.instrument-aura .instrument-photo {aspect-ratio:1.96}
-.instrument-mx2 {--instrument:#c68884}.instrument-mx2 .instrument-photo {background:#211819;}
-.instrument-laya {--instrument:#8acb85; }
-.instrument-laya .instrument-photo {background:#132016;}
-.instrument-mx2 .instrument-photo,.instrument-laya .instrument-photo {aspect-ratio:1.45;}
-.instrument-aura {--instrument:#c0a3ce;grid-template-columns:1fr 1.45fr;}
-.instrument-aura .instrument-photo {background:#201c27; grid-column:2; grid-row:1;}
-.instrument-aura .instrument-copy {grid-row:1;grid-column:1;}
-.instrument-copy {padding-block:24px;}
+.instrument-mx2 {--instrument:#c68884;}
+.instrument-laya {--instrument:#8acb85;align-items:center;}
+.instrument-aura {--instrument:#c0a3ce;}
+/* LAYA occupied the first development column, with 30px inside the track. */
+.instrument-laya .instrument-photo {margin-right:30px;background:#132016;}
+.instrument-photo {border-top-color:var(--instrument);}
+.instrument-copy {padding-top:22px;}
+.instrument-swara .instrument-copy {display:grid;grid-template-columns:1.15fr 1fr;column-gap:70px;}
+.instrument-swara .instrument-copy :is(p,h3) {grid-column:1;}
+.instrument-swara .instrument-copy .edition-links {grid-column:2;grid-row:1/4;align-self:center;justify-self:end;margin-top:0;}
 .instrument-copy .edition-meta {color:var(--instrument);}
 .instrument-copy h3 {margin:10px 0 14px;}
 .instrument-copy h3 img {display:block;width:auto;max-width:min(100%,310px);max-height:55px;object-fit:contain;object-position:left;}
@@ -108,11 +104,12 @@
 .research-band {border-top:1px solid var(--rule);background:#17161c;}
 .resonance-print img {display:block;width:100%;height:auto}
 .studio-spread {border-block:1px solid var(--rule);}
-.studio-spread .split-spread {align-items:start;grid-template-columns:.75fr 1.5fr;}
+.studio-spread .split-spread {align-items:start;grid-template-columns:1fr 2.15fr;gap:48px;}
 .studio-spread h2 {max-width:17ch}
-.research-pair {display:grid;grid-template-columns:1.1fr 1fr;gap:7%}
+.research-pair {display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .research-pair figure {margin:0 0 25px;border-top:1px solid var(--rule);padding-top:18px;}
 .research-pair figure img {display:block;width:auto;height:clamp(115px,14vw,210px);max-width:100%;object-fit:contain;object-position:left;}
+.research-pair #visual-game-audio figure img {width:min(100%,420px);height:auto;}
 .research-pair figcaption {font:11px/1.5 var(--font-mono,monospace);color:var(--muted-paper);margin-top:10px;}
 .research-pair figcaption a {text-decoration:underline!important;text-underline-offset:3px;}
 .home-page .signal-edition .research-pair h2 {font-size:clamp(30px,3.4vw,60px);}
@@ -120,18 +117,27 @@
 .home-page .signal-edition .edition-end h2 {font-weight:700;color:inherit;font-size:clamp(50px,9vw,145px);letter-spacing:-.045em;}
 .closing-score {margin-top:22px;height:21px;border-block:1px solid #899180;background:url('/assets/score-coda.svg') left center / auto 16px repeat-x}
 .edition-end .edition-links a:hover {color:#263b24;}
-html.home-page[data-product="site"] .site > :is(.social-section,.site-footer) {width:var(--studio-column);margin-inline:auto;}
-@media(max-width:760px){.hero-colophon,.split-spread,.studio-spread .split-spread,.research-pair,.instrument-spreads,.instrument-swara,.instrument-aura{grid-template-columns:1fr}.hero-colophon,.split-spread,.research-pair{gap:26px}.instrument-swara,.instrument-aura{gap:0}.instrument-aura .instrument-photo,.instrument-aura .instrument-copy{grid-column:auto;grid-row:auto}.instrument-laya{padding-top:0}.instrument-copy{padding-bottom:0}.research-pair{gap:45px}.studio-spread .edition-label{margin-bottom:0}.function-list li{grid-template-columns:80px 1fr;gap:7px 5%;padding-block:15px}.function-list p{grid-column:2}.tour-player .soundcloud-player{min-height:275px}.tour-player .home-tour-embed{height:275px}.research-pair figure img{height:155px}}
+@media(max-width:700px){
+  .edition-band {padding:24px;}
+  .listening {margin-bottom:50px;}
+  .split-spread,.studio-spread .split-spread,.research-pair,.instrument-swara .instrument-copy {grid-template-columns:1fr;gap:28px;}
+  .studio-spread .edition-label {margin-bottom:0;}
+  .instrument-spreads {margin-top:30px;}
+  .instrument-laya .instrument-photo {margin-right:0;}
+  .instrument-swara .instrument-copy {display:block;}
+  .instrument-swara .instrument-copy .edition-links {margin-top:18px;}
+  .function-list li {grid-template-columns:80px 1fr;gap:7px 5%;padding-block:15px;}
+  .function-list p {grid-column:2;}
+  .research-pair figure img {height:155px;}
+}
+@media(max-width:480px){.edition-band{padding:20px;}}
 @media(max-width:560px){
-  .edition-hero {padding-block:24px 36px;}
   .edition-masthead {align-items:start;gap:6px;padding-bottom:16px;}
   .home-page .signal-edition .edition-title {font-size:clamp(52px,23cqi,110px);line-height:.90;white-space:normal;}
   .edition-title span {display:block;}
   .home-page .signal-edition .edition-date {width:57px;min-width:0;margin:5px 0 0;font-size:10px;line-height:1.2;}
   .home-page .signal-edition .score-caption,.score-control {font-size:9px;letter-spacing:.015em;}
-  .hero-colophon {gap:12px;padding-top:12px;}
   .home-page .signal-edition .hero-colophon h2 {max-width:none;}
-  .edition-band {padding-block:38px;}
   .function-list li {grid-template-columns:52px 1fr;}
   .signal-edition .edition-links {gap:8px 16px;}
   .instrument-copy h3 img {max-width:235px;max-height:48px;}

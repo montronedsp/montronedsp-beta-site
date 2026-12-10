@@ -149,7 +149,7 @@ function normalizeLinks(document, lang, currentPath) {
         }
       }
       if (attr === 'href' && node.tagName === 'link') {
-        if (url.pathname === '/assets/studio-header.css') url.search = '?v=studio-edition-1';
+        if (url.pathname === '/assets/studio-header.css') url.search = '?v=studio-historical-1';
         if (url.pathname === '/style.css') url.search = '?v=seo-latin-1';
         if (url.pathname === '/montronedsp-fonts.css') url.search = '?v=seo-latin-1';
       }
@@ -460,6 +460,11 @@ for (const page of pages) {
       const parent = reference.parentNode;
       insert(parent, sharedHeader, children(parent).indexOf(reference));
       if (current) drop(current);
+    }
+    const header = first(document, byClass('site-header--studio'));
+    if (page.source !== 'index.html' && !['laya', 'swara'].includes(page.product?.key)) {
+      const brand = first(header, byClass('home-brand'));
+      set(first(brand, byTag('img')), 'src', '/assets/branding/montrone_dsp_logo_header_mono.svg');
     }
     if (page.source === 'index.html') {
       const score = first(document, byClass('edition-score'));
