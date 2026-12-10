@@ -2,6 +2,7 @@ import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { signalScore, resonancePrint, coda, voices } from '../site-src/signal-score.mjs';
 import { origin, pages, products, stableYear } from '../site-src/routes.mjs';
 
 const require = process.env.SITE_TOOLING
@@ -394,7 +395,6 @@ function renderSource(document, page, lang) {
       '<script src="/product-selector.js?v=seo-routes-1" defer></script>' +
       '<script src="/script.js?v=seo-routes-1" defer></script>');
   } else {
-    insert(main, serializeOuter(first(home, byId('instruments'))));
     const section = first(main, byId('instruments'));
     drop(first(section, byClass('home-section-heading')));
     insert(section, '<header class="home-section-heading"><div><h1 id="collection-title" data-i18n="nav.catalogue">' +
@@ -422,7 +422,7 @@ async function emit(path, value) {
 }
 
 function restoreImageSemantics(document, page) {
-  if (!page.product) return;
+  if (!page.product && page.source !== 'index.html') return;
   const photo = first(document, node => get(node, 'fetchpriority') === 'high' && node.tagName === 'img');
   if (photo) {
     set(photo, 'decoding', 'async');
@@ -431,7 +431,7 @@ function restoreImageSemantics(document, page) {
   for (const image of [...walk(document)]) {
     if (image.tagName === 'iframe' && get(image, 'src')?.startsWith('https://w.soundcloud.com/')) {
       set(image, 'width', '640');
-      if (page.product.key === 'aurashimmer') {
+      if (page.product?.key === 'aurashimmer') {
         set(image, 'title', get(image, 'title').replace(/VST3\/AU/, 'VST3'));
       }
       const parent = image.parentNode;
@@ -454,6 +454,7 @@ for (const page of pages) {
       const brand = first(document, byClass('home-brand'));
       set(first(brand, byTag('img')), 'src', '/assets/branding/laya-montronedsp-header-after.svg');
     }
+    if (page.source === 'index.html') set(first(document, byClass('edition-score')), 'data-voices', voices.join(','));
     preserveAuthoredBehavior(document, page, lang);
     set(first(document, byTag('html')), 'lang', lang);
     localize(document, lang);
@@ -491,4 +492,10 @@ await cp(join(root, 'assets'), join(dest, 'assets'), {
   recursive: true,
   filter: path => relative(root, path) !== 'assets/downloads',
 });
+const brand = parseFragment(await read('assets/branding/montrone_dsp_logo_header_mono.svg'));
+const diamond = serializeOuter(first(brand, byId('icon-diamond')));
+await emit('/assets/score-wide.svg', signalScore({ diamond }));
+await emit('/assets/score-narrow.svg', signalScore({ mobile: true, diamond }));
+await emit('/assets/score-resonance.svg', resonancePrint());
+await emit('/assets/score-coda.svg', coda());
 console.log('Generated ' + sitemap.length + ' canonical indexable pages in ' + dest);

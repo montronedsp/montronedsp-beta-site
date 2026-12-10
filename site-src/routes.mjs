@@ -94,9 +94,9 @@ const page = (source, en, it, options = {}) => ({
 
 export const pages = [
   page('index.html',
-    copy('MontroneDSP — Audio Plugins for Electronic Music', 'Explore SWARA XT, MX2, Aura Shimmer, LAYA and Membrana from MontroneDSP, an independent studio building instruments and effects for electronic music.'),
-    copy('MontroneDSP — Plugin audio per la musica elettronica', 'Esplora SWARA XT, MX2, Aura Shimmer, LAYA e Membrana di MontroneDSP, studio indipendente che sviluppa strumenti ed effetti per la musica elettronica.'),
-    { paths: { en: '/', it: '/it/' }, lastmod: '2026-12-02' }),
+    copy('TECHNO BUNDLE 2027 — Instruments & Effects | MontroneDSP', 'The architecture of techno. Discover the 2027 collection and explore the independent instruments, effects and research of MontroneDSP.'),
+    copy('TECHNO BUNDLE 2027 — Strumenti ed effetti | MontroneDSP', 'L’architettura della techno. Scopri la collezione del 2027 ed esplora gli strumenti, gli effetti e la ricerca indipendente di MontroneDSP.'),
+    { paths: { en: '/', it: '/it/' }, lastmod: '2026-12-10' }),
   page('products.html',
     copy('Audio Instruments & Effects | MontroneDSP', 'Browse five MontroneDSP instruments and effects, from hybrid synthesis and electronic drums to shimmer reverb, generative rhythm and physical modelling.'),
     copy('Strumenti ed effetti audio | MontroneDSP', 'Scopri cinque strumenti ed effetti MontroneDSP, dalla sintesi ibrida e le batterie elettroniche al riverbero shimmer, al ritmo generativo e alla modellazione fisica.'), { lastmod: '2026-12-02' }),
