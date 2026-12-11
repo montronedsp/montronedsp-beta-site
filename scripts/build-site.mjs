@@ -462,7 +462,7 @@ for (const page of pages) {
       if (current) drop(current);
     }
     const header = first(document, byClass('site-header--studio'));
-    if (page.source !== 'index.html' && !['laya', 'swara'].includes(page.product?.key)) {
+    if (page.source !== 'index.html' && !['laya', 'swara', 'martello'].includes(page.product?.key)) {
       const brand = first(header, byClass('home-brand'));
       set(first(brand, byTag('img')), 'src', '/assets/branding/montrone_dsp_logo_header_mono.svg');
     }

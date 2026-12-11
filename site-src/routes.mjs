@@ -28,9 +28,9 @@ export const products = [
       'Interfaccia di SWARA XT nella finitura Jungle'),
   },
   {
-    key: 'martello', slug: 'mx2', name: 'MX2', version: '1.3.0', status: 'released',
+    key: 'martello', slug: 'mx2', name: 'MX2', theme: '#000000', version: '1.3.0', status: 'released',
     terms: { en: 'Drum synthesizer', it: 'Sintetizzatore di batteria' },
-    sheet: '/assets/mx2-presentation.css?v=4',
+    sheet: '/assets/mx2-presentation.css?v=5',
     screenshot: '/assets/screenshots/martello/mx2-final-dark-960.webp',
     systems: { macOS: ['VST3', 'AU'], Windows: ['VST3'], Linux: ['VST3'] },
     purchase: 'https://store.montronedsp.com/l/martello?wanted=true', price: '29.90',
