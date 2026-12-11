@@ -3,8 +3,40 @@ html[data-product="swara"] .hero { padding-top: clamp(28px, 4vw, 58px); min-heig
 #hero-panel-swara .container, .swara-editorial > .container, .swara-editorial > section > .container { width: min(1200px, calc(100% - 64px)); }
 html[data-product="swara"] #hero-panel-swara .hero-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, .8fr); align-items: center; gap: 40px 64px; }
 html[data-product="swara"] #hero-panel-swara .hero-copy { max-width: 760px; min-width: 0; }
-html[data-product="swara"] #hero-panel-swara h1:has(.hero-logo) { display: block; width: min(100%, 560px); height: auto; aspect-ratio: 5626 / 944; margin: 23px 0; padding: 0; }
-html[data-product="swara"] #hero-panel-swara .hero-logo { display: block; width: 100%; height: auto; filter: none; transform: none; }
+html[data-product="swara"] #hero-panel-swara {
+ /* Match the LAYA hero's source scale before allowing for SWARA's wider lockup. */
+ --laya-wordmark-reference: min(620px, calc((100vw - 128px) * 1.55 / 2.35), calc(100vw - 408px));
+ --swara-lockup-width: 1020;
+ --swara-wordmark-top: 20px;
+}
+html[data-product="swara"] #hero-panel-swara h1:has(.hero-logo) {
+ display: block;
+ width: min(100%, calc(var(--laya-wordmark-reference) * var(--swara-lockup-width) / 864));
+ height: auto;
+ aspect-ratio: auto;
+ min-height: 0;
+ margin: var(--swara-wordmark-top) 0 12px;
+ padding: 0;
+}
+html[data-product="swara"] #hero-panel-swara h1 picture {height:auto;}
+html[data-product="swara"] #hero-panel-swara .hero-logo { display: block; width: 100%; height: auto; filter: invert(1); transform: none; }
+@media (max-width: 1237px) {
+ html[data-product="swara"] #hero-panel-swara { --swara-lockup-width: 790; }
+}
+@media (max-width: 900px) {
+ html[data-product="swara"] #hero-panel-swara {
+  --laya-wordmark-reference: 620px;
+  --swara-lockup-width: 604;
+  /* The stacked artwork trims 28 units above the letters. */
+  --swara-wordmark-top: calc(20px + var(--laya-wordmark-reference) * 28 / 864);
+ }
+}
+@media (max-width: 700px) {
+ html[data-product="swara"] #hero-panel-swara {
+  --laya-wordmark-reference: min(620px, calc(100vw - 32px));
+  --swara-wordmark-top: calc(22px + var(--laya-wordmark-reference) * 28 / 864);
+ }
+}
 #hero-panel-swara .swara-eyebrow, .swara-editorial .swara-chapter-number { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: .09em; line-height: 1.7; color: #b2b9a2; text-transform: uppercase; }
 #hero-panel-swara .swara-headline { font: 700 clamp(27px, 3vw, 42px)/1.12 var(--font-display); color: #f0ecdf; margin: 0 0 16px; }
 html[data-product="swara"] #hero-panel-swara .hero-punchline { font: 400 18px/1.55 var(--font-body); max-width: 58ch; margin: 0; color: #bfc5c8; }
@@ -72,7 +104,6 @@ html[data-product="swara"] #hero-panel-swara .hero-below-quote p { font-size: cl
  #hero-panel-swara .container, .swara-editorial > .container, .swara-editorial > section > .container { width: calc(100% - 32px); }
  html[data-product="swara"] #hero-panel-swara .hero-layout { grid-template-columns: minmax(0,1fr); gap: 28px; }
  html[data-product="swara"] #hero-panel-swara .hero-copy { width: 100%; max-width: none; }
- html[data-product="swara"] #hero-panel-swara h1:has(.hero-logo) { margin: 18px 0 23px; width: 100%; min-height: 0; }
  html[data-product="swara"] #hero-panel-swara .hero-punchline { font-size: 17px; }
  #hero-panel-swara .swara-hero-choices { grid-row: 3; gap: 12px; }
  #hero-panel-swara .swara-hero-photo { grid-row: 2; }
@@ -97,7 +128,6 @@ html[data-product="swara"] #hero-panel-swara .hero-below-quote p { font-size: cl
  #hero-panel-swara *, .swara-editorial * { scroll-behavior: auto; transition: none; animation: none; }
 }
 /* Refined after desktop/mobile review: keep the product above the fold and controls legible. */
-html[data-product="swara"] #hero-panel-swara h1:has(.hero-logo) { max-width: 500px; margin: 18px 0; }
 #hero-panel-swara .swara-headline { font-size: clamp(27px, 2.7vw, 38px); margin-bottom: 12px; }
 html[data-product="swara"] #hero-panel-swara a.btn.btn-primary.gumroad-button,
 html[data-product="swara"] #hero-panel-swara a.btn.btn-primary.gumroad-button:link,
@@ -112,9 +142,6 @@ html[data-product="swara"] #hero-panel-swara a.btn.btn-primary.gumroad-button:ho
  background: transparent; box-shadow: none; padding: 2px 4px; font-size: 10px; color: #aab5b7; -webkit-text-fill-color: #aab5b7;
 }
 .swara-editorial .swara-chapter h2 { text-transform: none; }
-@media(max-width:700px) {
- html[data-product="swara"] #hero-panel-swara h1:has(.hero-logo) { margin: 18px 0; }
-}
 /* The closing chapters use the same grid and rules as the instrument story. */
 .swara-editorial .swara-support-grid, .swara-editorial .swara-environment-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 48px; }
 .swara-editorial .swara-support-panel { min-width: 0; }

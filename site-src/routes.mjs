@@ -10,7 +10,7 @@ export const products = [
   {
     key: 'swara', slug: 'swara-xt', name: 'SWARA XT', freeVersion: '1.4.2', status: 'released', lastmod: '2026-12-09',
     terms: { en: 'Hybrid monosynth & sequencer', it: 'Sintetizzatore ibrido e sequencer' },
-    sheet: '/assets/swara-presentation.css?v=5',
+    sheet: '/assets/swara-presentation.css?v=6',
     screenshot: '/assets/screenshots/swara/editorial/windows/hero-jungle-1600.webp',
     systems: { Windows: ['VST3', 'Standalone'], Linux: ['VST3', 'Standalone'], macOS: ['VST3', 'AU', 'Standalone'] },
     purchase: 'https://store.montronedsp.com/l/swara?wanted=true',
@@ -94,8 +94,8 @@ const page = (source, en, it, options = {}) => ({
 
 export const pages = [
   page('index.html',
-    copy('POST TECHNO BUNDLE 2027 — Instruments & Effects | MontroneDSP', 'The architecture of techno. Discover the 2027 collection and explore the independent instruments, effects and research of MontroneDSP.'),
-    copy('POST TECHNO BUNDLE 2027 — Strumenti ed effetti | MontroneDSP', 'L’architettura della techno. Scopri la collezione del 2027 ed esplora gli strumenti, gli effetti e la ricerca indipendente di MontroneDSP.'),
+    copy('POST TECHNO BUNDLE 2027 — Instruments & Effects | MontroneDSP', 'Explore SWARA XT, MX2, Aura Shimmer, LAYA and Membrana from MontroneDSP, an independent studio building instruments and effects for electronic music.'),
+    copy('POST TECHNO BUNDLE 2027 — Strumenti ed effetti | MontroneDSP', 'Esplora SWARA XT, MX2, Aura Shimmer, LAYA e Membrana di MontroneDSP, studio indipendente che sviluppa strumenti ed effetti per la musica elettronica.'),
     { paths: { en: '/', it: '/it/' }, lastmod: '2026-12-10' }),
   page('products.html',
     copy('Audio Instruments & Effects | MontroneDSP', 'Browse five MontroneDSP instruments and effects, from hybrid synthesis and electronic drums to shimmer reverb, generative rhythm and physical modelling.'),
