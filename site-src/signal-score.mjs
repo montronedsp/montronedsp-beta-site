@@ -153,9 +153,3 @@ export function resonancePrint() {
   }
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" fill="none">' + traces.join('') + '</svg>';
 }
-
-export function coda() {
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 16">' +
-    voices[0].split('').map((event, step) => '<rect x="' + step * 16 + '" y="' + (event === '1' ? 1 : 10) +
-      '" width="' + (event === '1' ? 12 : 4) + '" height="' + (event === '1' ? 14 : 5) + '" fill="#53634d"/>').join('') + '</svg>';
-}

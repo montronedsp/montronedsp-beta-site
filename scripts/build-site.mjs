@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { scoreFormats, signalScore, resonancePrint, coda, voices } from '../site-src/signal-score.mjs';
+import { scoreFormats, signalScore, resonancePrint, voices } from '../site-src/signal-score.mjs';
 import { origin, pages, products, stableYear } from '../site-src/routes.mjs';
 
 const require = process.env.SITE_TOOLING
@@ -514,5 +514,4 @@ for (const [name, format] of Object.entries(scoreFormats)) {
   await emit('/assets/score-' + name + '.svg', signalScore(format));
 }
 await emit('/assets/score-resonance.svg', resonancePrint());
-await emit('/assets/score-coda.svg', coda());
 console.log('Generated ' + sitemap.length + ' canonical indexable pages in ' + dest);
