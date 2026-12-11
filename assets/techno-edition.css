@@ -102,6 +102,7 @@
   height:auto;
   aspect-ratio:864 / 220;
 }
+.instrument-swara h3 img {height:auto;filter:invert(1);}
 .instrument-mx2 h3 .instrument-wordmark {filter:brightness(0) invert(1);}
 .instrument-copy p:not(.edition-meta) {color:var(--muted-paper);max-width:42ch}
 .instrument-copy .edition-links a::after {color:var(--instrument)}
