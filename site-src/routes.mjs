@@ -8,9 +8,9 @@ const productCopy = (title, description, imageAlt) => ({
 
 export const products = [
   {
-    key: 'swara', slug: 'swara-xt', name: 'SWARA XT', freeVersion: '1.4.2', status: 'released', lastmod: '2026-12-09',
+    key: 'swara', slug: 'swara-xt', name: 'SWARA XT', theme: '#000000', freeVersion: '1.4.2', status: 'released', lastmod: '2026-12-09',
     terms: { en: 'Hybrid monosynth & sequencer', it: 'Sintetizzatore ibrido e sequencer' },
-    sheet: '/assets/swara-presentation.css?v=6',
+    sheet: '/assets/swara-presentation.css?v=7',
     screenshot: '/assets/screenshots/swara/editorial/windows/hero-jungle-1600.webp',
     systems: { Windows: ['VST3', 'Standalone'], Linux: ['VST3', 'Standalone'], macOS: ['VST3', 'AU', 'Standalone'] },
     purchase: 'https://store.montronedsp.com/l/swara?wanted=true',

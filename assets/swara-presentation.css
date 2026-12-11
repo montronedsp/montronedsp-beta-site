@@ -234,9 +234,9 @@ html[data-product="swara"] .swara-editorial .swara-environment-grid .swara-linux
  .swara-editorial .swara-update-pair { gap: 34px; }
 }
 
-/* Keep the page canvas consistent with the studio homepage. */
+/* Use the black product canvas introduced by LAYA. */
 html[data-product="swara"] {
-  --bg: #101312; --bg-rgb: 16, 19, 18; --bg-deep: #101312; --bg-warm: #101312;
+  --bg: #000; --bg-rgb: 0, 0, 0; --bg-deep: var(--bg); --bg-warm: var(--bg);
   --surface: #171c18; --surface-soft: #171c18; --surface-raised: #20281f;
   --surface-glass: rgba(23, 28, 24, .96);
   --text: #e9e9e2; --text-strong: #f3f2e9; --muted: #a5aca5; --muted-strong: #b9c0b8;
@@ -245,7 +245,7 @@ html[data-product="swara"] {
 html[data-product="swara"] body,
 html[data-product="swara"] .site,
 html[data-product="swara"] .site-main,
-html[data-product="swara"] .hero { background: #101312; }
+html[data-product="swara"] .hero { background: var(--bg); }
 html[data-product="swara"] .site::before,
 html[data-product="swara"] .site::after,
 html[data-product="swara"] .hero::before,
