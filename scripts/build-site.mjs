@@ -396,7 +396,7 @@ function renderSource(document, page, lang) {
     insert(head, serializeOuter(chrome));
     if (product.purchase) insert(head, '<script src="https://gumroad.com/js/gumroad.js" defer></script>');
     insert(first(document, byTag('body')), wheelTemplate +
-      '<script src="/product-selector.js?v=seo-routes-1" defer></script>' +
+      '<script src="/product-selector.js?v=seo-routes-2" defer></script>' +
       '<script src="/script.js?v=seo-routes-1" defer></script>');
   } else {
     const section = first(main, byId('instruments'));

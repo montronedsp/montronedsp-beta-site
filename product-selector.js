@@ -4,7 +4,6 @@
   const wheel = document.getElementById('product-wheel');
   if (!wheel) return;
 
-  const WHEEL_CLOCKWISE = ['aurashimmer', 'membrana', 'swara', 'martello', 'laya'];
   const WHEEL_LAYOUT_RADIUS = 38;
   const body = document.body;
   const wheelTrigger = document.getElementById('product-wheel-trigger');
@@ -49,9 +48,7 @@
   }
 
   function visibleWheelSegments() {
-    return wheelSegments.slice().sort(function (a, b) {
-      return WHEEL_CLOCKWISE.indexOf(a.dataset.product) - WHEEL_CLOCKWISE.indexOf(b.dataset.product);
-    });
+    return wheelSegments.filter(segment => !segment.hidden);
   }
 
   function polarPoint(angleDeg, radius) {
@@ -81,7 +78,7 @@
     if (!count) return;
 
     const step = 360 / count;
-    /* 4 products: sit in quadrant centers so Aura|Galleria share the top row and MX2|Swara the bottom */
+    /* With four products, center the labels in the quadrants. */
     const startAngle = count === 4 ? -45 : 0;
 
     visible.forEach(function (segment, index) {
