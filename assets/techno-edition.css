@@ -103,8 +103,6 @@
   aspect-ratio:864 / 220;
 }
 .instrument-mx2 h3 .instrument-wordmark {filter:brightness(0) invert(1);}
-/* The released LAYA wordmark uses this phosphor treatment on a dark panel. */
-.instrument-laya h3 img {filter:brightness(0) saturate(100%) invert(87%) sepia(68%) saturate(2275%) hue-rotate(69deg) brightness(104%) contrast(104%);}
 .instrument-copy p:not(.edition-meta) {color:var(--muted-paper);max-width:42ch}
 .instrument-copy .edition-links a::after {color:var(--instrument)}
 .research-band {border-top:1px solid var(--rule);background:#17161c;}
