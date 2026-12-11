@@ -81,13 +81,21 @@
 .instrument-index {display:flex;flex-wrap:wrap;column-gap:clamp(16px,3vw,40px);margin-top:22px;border-block:1px solid var(--rule);}
 .instrument-index a {display:inline-flex;align-items:center;gap:9px;min-height:44px;font:500 14px/1.3 "Montrone Sans",sans-serif;}
 .instrument-index a::after {content:"↓" / "";color:var(--phosphor);}
-.instrument-spreads {margin-top:45px;}
+.instrument-spreads {
+  --featured-wordmark-width: calc(55px * 1020 / 190);
+  margin-top:45px;
+}
 .instrument {--instrument:#a9b48c;min-width:0;}
 .instrument-mx2 {--instrument:#c68884;}
-.instrument-laya {--instrument:#8acb85;align-items:center;}
+.instrument-laya {
+  --instrument:#8acb85;
+  display:grid;
+  grid-template-columns:minmax(0, 1.35fr) minmax(var(--featured-wordmark-width), 1fr);
+  align-items:center;
+  gap:36px;
+}
 .instrument-aura {--instrument:#c0a3ce;}
-/* LAYA occupied the first development column, with 30px inside the track. */
-.instrument-laya .instrument-photo {margin-right:30px;background:#132016;}
+.home-page .instrument-laya .instrument-photo {background:#132016;border-top-color:#547a5c;}
 .instrument-photo {border-top-color:var(--instrument);}
 .instrument-copy {padding-top:22px;}
 .instrument-swara .instrument-copy {display:grid;grid-template-columns:1.15fr 1fr;column-gap:70px;}
@@ -96,13 +104,18 @@
 .instrument-copy .edition-meta {color:var(--instrument);}
 .instrument-copy h3 {margin:10px 0 14px;}
 .instrument-copy h3 img {display:block;width:auto;max-width:min(100%,310px);max-height:55px;object-fit:contain;object-position:left;}
-/* The two lockups share LAYA's display box and keep their original aspect ratios. */
-.instrument-copy h3 .instrument-wordmark {
+/* Keep the MX2 lockup in its existing display box. */
+.instrument-mx2 h3 .instrument-wordmark {
   width:min(100%, calc(55px * 864 / 220));
   height:auto;
   aspect-ratio:864 / 220;
 }
-.instrument-swara h3 img {height:auto;filter:invert(1);}
+.instrument-spreads :is(.instrument-swara,.instrument-laya) h3 img {
+  width:min(100%, var(--featured-wordmark-width));
+  height:auto;
+  max-height:none;
+}
+.instrument-swara h3 img {filter:invert(1);}
 .instrument-mx2 h3 .instrument-wordmark {filter:brightness(0) invert(1);}
 .instrument-copy p:not(.edition-meta) {color:var(--muted-paper);max-width:42ch}
 .instrument-copy .edition-links a::after {color:var(--instrument)}
@@ -124,7 +137,7 @@
   .split-spread,.studio-spread .split-spread,.research-pair,.instrument-swara .instrument-copy {grid-template-columns:1fr;gap:28px;}
   .studio-spread .edition-label {margin-bottom:0;}
   .instrument-spreads {margin-top:30px;}
-  .instrument-laya .instrument-photo {margin-right:0;}
+  .instrument-laya {grid-template-columns:minmax(0,1fr);gap:0;}
   .instrument-swara .instrument-copy {display:block;}
   .instrument-swara .instrument-copy .edition-links {margin-top:18px;}
   .function-list li {grid-template-columns:80px 1fr;gap:7px 5%;padding-block:15px;}
@@ -142,7 +155,8 @@
   .function-list li {grid-template-columns:52px 1fr;}
   .signal-edition .edition-links {gap:8px 16px;}
   .instrument-copy h3 img {max-width:235px;max-height:48px;}
-  .instrument-copy h3 .instrument-wordmark {width:min(100%, calc(48px * 864 / 220));}
+  .instrument-spreads {--featured-wordmark-width:235px;}
+  .instrument-mx2 h3 .instrument-wordmark {width:min(100%, calc(48px * 864 / 220));}
   .instrument-index {display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
   .instrument-index a:nth-child(n+3) {border-top:1px solid var(--rule);}
 
