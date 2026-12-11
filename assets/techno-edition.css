@@ -83,6 +83,8 @@
 .instrument-index a::after {content:"↓" / "";color:var(--phosphor);}
 .instrument-spreads {
   --featured-wordmark-width: calc(55px * 1020 / 190);
+  /* The two SVGs have the same letter height in their native coordinates. */
+  --swara-wordmark-width: calc(var(--featured-wordmark-width) * 1020 / 728);
   margin-top:45px;
 }
 .instrument {--instrument:#a9b48c;min-width:0;}
@@ -98,7 +100,11 @@
 .home-page .instrument-laya .instrument-photo {background:#132016;border-top-color:#547a5c;}
 .instrument-photo {border-top-color:var(--instrument);}
 .instrument-copy {padding-top:22px;}
-.instrument-swara .instrument-copy {display:grid;grid-template-columns:1.15fr 1fr;column-gap:70px;}
+.instrument-swara .instrument-copy {
+  display:grid;
+  grid-template-columns:minmax(var(--swara-wordmark-width), 1.15fr) minmax(0, 1fr);
+  column-gap:clamp(24px, 5vw, 70px);
+}
 .instrument-swara .instrument-copy :is(p,h3) {grid-column:1;}
 .instrument-swara .instrument-copy .edition-links {grid-column:2;grid-row:1/4;align-self:center;justify-self:end;margin-top:0;}
 .instrument-copy .edition-meta {color:var(--instrument);}
@@ -113,9 +119,13 @@
 .instrument-spreads :is(.instrument-swara,.instrument-laya) h3 img {
   width:min(100%, var(--featured-wordmark-width));
   height:auto;
+  max-width:100%;
   max-height:none;
 }
-.instrument-swara h3 img {filter:invert(1);}
+.instrument-spreads .instrument-swara h3 img {
+  width:min(100%, var(--swara-wordmark-width));
+  filter:invert(1);
+}
 .instrument-mx2 h3 .instrument-wordmark {filter:brightness(0) invert(1);}
 .instrument-copy p:not(.edition-meta) {color:var(--muted-paper);max-width:42ch}
 .instrument-copy .edition-links a::after {color:var(--instrument)}
@@ -160,5 +170,8 @@
   .instrument-index {display:grid;grid-template-columns:1fr 1fr;gap:0 12px;}
   .instrument-index a:nth-child(n+3) {border-top:1px solid var(--rule);}
 
+}
+@media(max-width:361px){
+  .instrument-spreads {--swara-wordmark-width:calc(var(--featured-wordmark-width) * 604 / 728);}
 }
 @media(prefers-reduced-motion:reduce){html.home-page{scroll-behavior:auto}.signal-edition *{scroll-behavior:auto}}
