@@ -44,9 +44,9 @@ export const products = [
       'Interfaccia scura di MX2 con le sei voci di batteria'),
   },
   {
-    key: 'aurashimmer', slug: 'aura-shimmer', name: 'Aura Shimmer', version: '1.2.0', status: 'released',
+    key: 'aurashimmer', slug: 'aura-shimmer', name: 'Aura Shimmer', theme: '#000000', version: '1.2.0', status: 'released',
     terms: { en: 'Shimmer reverb', it: 'Riverbero shimmer' },
-    sheet: '/assets/aura-presentation.css?v=2',
+    sheet: '/assets/aura-presentation.css?v=3',
     screenshot: '/assets/screenshots/aura/aura-shimmer-visualizer-1280.webp',
     formats: ['VST3'],
     purchase: 'https://store.montronedsp.com/l/aura?wanted=true',
