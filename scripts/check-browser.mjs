@@ -139,7 +139,7 @@ async function navigateSelector(page, viewport, product) {
 }
 
 try {
-  // Compare the shared chrome on the built homepage and LAYA, not source CSS guesses.
+  // Compare the computed footer styles across the homepage and matching product pages.
   for (const [label, viewport] of viewports) {
     const context = await newContext({ viewport });
     const page = await context.newPage();
@@ -159,10 +159,12 @@ try {
       }));
     });
     for (const lang of ['en', 'it']) {
-      await page.goto(base + productPath(find('laya'), lang));
-      const reference = await snapshot();
       await page.goto(base + (lang === 'it' ? '/it/' : '/'));
-      assert.deepEqual(await snapshot(), reference, 'Homepage/LAYA chrome mismatch: ' + label + ' ' + lang);
+      const reference = await snapshot();
+      for (const key of ['laya', 'swara', 'martello']) {
+        await page.goto(base + productPath(find(key), lang));
+        assert.deepEqual(await snapshot(), reference, 'Homepage footer mismatch: ' + key + ' ' + label + ' ' + lang);
+      }
     }
     await context.close();
   }

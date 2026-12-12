@@ -62,6 +62,7 @@ const home = parse(await read('index.html'));
 const sharedHeader = serializeOuter(first(home, byTag('header')));
 const sharedSocial = serializeOuter(first(home, byClass('social-section')));
 const sharedFooter = serializeOuter(first(home, byTag('footer')));
+const sharedFooterStyles = serializeOuter(first(home, node => get(node, 'href')?.startsWith('/assets/home-laya-chrome.css')));
 const productTemplate = await read('site-src/product-page.html');
 const wheelTemplate = await read('site-src/product-wheel.html');
 const presentations = Object.fromEntries(await Promise.all(products.map(async product =>
@@ -394,6 +395,7 @@ function renderSource(document, page, lang) {
     const chrome = first(head, node => get(node, 'href')?.startsWith('/assets/studio-header.css'));
     drop(chrome);
     insert(head, serializeOuter(chrome));
+    if (['swara', 'martello'].includes(product.key)) insert(head, sharedFooterStyles);
     if (product.purchase) insert(head, '<script src="https://gumroad.com/js/gumroad.js" defer></script>');
     insert(first(document, byTag('body')), wheelTemplate +
       '<script src="/product-selector.js?v=seo-routes-2" defer></script>' +

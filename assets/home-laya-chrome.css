@@ -1,5 +1,5 @@
-/* Landing page only. Match the actual LAYA product chrome cascade. */
-html.home-page[data-product="site"] .site > :is(.social-section, .site-footer) {
+/* Shared homepage footer and social styling. */
+html .site > :is(.social-section, .site-footer) {
   --accent-a: 26, 102, 51;
   --surface: #0a100c;
   --text: #b8d2be;
@@ -14,14 +14,14 @@ html.home-page[data-product="site"] .site > :is(.social-section, .site-footer) {
   color: #b8d2be;
 }
 /* LAYA retains the shared white button rims and hard shadows. */
-html.home-page[data-product="site"] .site > .social-section .social-link {
+html .site > .social-section .social-link {
   --n90-rim: #fff;
 }
-html.home-page[data-product="site"] .site > .social-section {
+html .site > .social-section {
   position: relative;
 }
 /* LAYA has a black canvas behind the shared 40px footer margin. */
-html.home-page[data-product="site"] .site > .social-section::after {
+html .site > .social-section::after {
   content: "";
   position: absolute;
   top: 100%;
@@ -30,11 +30,19 @@ html.home-page[data-product="site"] .site > .social-section::after {
   background: #000;
   pointer-events: none;
 }
-html.home-page[data-product="site"] .site > .site-footer .footer-inner {
+html .site > .site-footer .footer-inner {
   flex-direction: column;
   gap: .75rem;
 }
-html.home-page[data-product="site"] .site > :is(.social-section, .site-footer) :focus-visible {
+html .site > :is(.social-section, .site-footer) :focus-visible {
   outline: 2px solid #55ff88;
   outline-offset: 4px;
+}
+html .site > :is(.social-section, .site-footer) > .container {
+  width: min(1200px, calc(100% - 64px));
+}
+@media (max-width: 700px) {
+  html .site > :is(.social-section, .site-footer) > .container {
+    width: calc(100% - 32px);
+  }
 }
